@@ -1,0 +1,9 @@
+NOTICE
+
+ARISE: Anchored Residual Improvement from Successful Experience
+Copyright 2026 The ARISE Authors.
+
+This repository includes RLinf (https://github.com/RLinf/RLinf) as a git
+submodule. RLinf is Copyright The RLinf Authors and licensed under the Apache
+License, Version 2.0; see RLinf/LICENSE and RLinf/NOTICE (where present) for
+its attribution terms, which continue to apply to the submodule contents.
