@@ -205,7 +205,7 @@ If you use ARISE in your work, please cite:
 ```bibtex
 @misc{lu2026arise,
   title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
-  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Qian, Cheng and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Xi},
   year   = {2026},
   note   = {Technical report, arXiv link coming soon},
 }
