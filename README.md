@@ -19,15 +19,15 @@ ARISE keeps the vision–language–action model (VLA) frozen and learns a small
 On **T5 · Letter Ensemble**, ARISE reaches **78% test success in 560 online episodes**. RLInf-RLT with Critic LayerNorm reaches the same score in **1,200 episodes**.
 
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="A gripper aligns a letter with its slot"></a><br><b>T5 · Letter Ensemble</b></td>
-<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="Two robot arms assemble a tower"></a><br><b>Build Tower</b></td>
-<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="A robot guides a peg into a side-facing hole"></a><br><b>Side Peg Insertion</b></td>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="132" alt="A gripper aligns a letter with its slot"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani</sub></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="132" alt="Two robot arms assemble a tower"><br><b>Build Tower</b></a><br><sub>RoboDojo</sub></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="132" alt="A robot guides a peg into a side-facing hole"><br><b>Side Peg Insertion</b></a><br><sub>ManiSkill</sub></td>
 </tr></table>
 
 <a id="results"></a>
 ## Results
 
-<p align="center"><img src="assets/t5_teaser.png" width="740" alt="T5 training and test success versus online episodes"></p>
+<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="660" alt="T5 training and test success versus online episodes"></a></p>
 
 | Benchmark | What the policy controls | Frozen VLA | ARISE after warm-up | ARISE online |
 |:--|:--|--:|--:|:--|
@@ -137,7 +137,11 @@ The [T5 model card][t5-model] lists the FP32 action weights (`source19.npz`) and
 
 First-author contact: [Junyu Lu](mailto:jun_yu_lu@163.com) · Corresponding author: [Xi Li](mailto:lixi@dobot-robots.com)
 
-ARISE is built on [RLinf](https://github.com/RLinf/RLinf). The repository is distributed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
+## Acknowledgments
+
+ARISE builds on [RL Token](https://arxiv.org/abs/2604.23073) and [RLinf](https://github.com/RLinf/RLinf), whose implementation provides the training infrastructure and the RLT baseline used in this report.
+
+[Contributing guide](CONTRIBUTING.md) · [Report an issue](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose) · [CI runs](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 license](LICENSE) · [Third-party notices](NOTICE)
 
 [t5-config]: examples/t5_letter_ensemble.yaml
 [tower-config]: examples/robodojo_build_tower.yaml

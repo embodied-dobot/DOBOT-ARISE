@@ -19,15 +19,15 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 在 **T5 · Letter Ensemble** 上，ARISE 用 **560 条在线轨迹**达到 **78% 测试成功率**，加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到同一水平。
 
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"></a><br><b>T5 · Letter Ensemble</b></td>
-<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="双臂协作完成搭塔"></a><br><b>Build Tower</b></td>
-<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="机械臂将插销对准侧孔"></a><br><b>Side Peg Insertion</b></td>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="132" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani</sub></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="132" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo</sub></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="132" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill</sub></td>
 </tr></table>
 
 <a id="results"></a>
 ## 实验结果
 
-<p align="center"><img src="assets/t5_teaser.png" width="740" alt="T5 训练与测试成功率随在线采样量的变化"></p>
+<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="660" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
 
 | 任务 | 策略接管范围 | 冻结 VLA | ARISE 预热后 | ARISE 在线训练后 |
 |:--|:--|--:|--:|:--|
@@ -137,7 +137,11 @@ source RLinf/.venv/bin/activate
 
 第一作者：[Junyu Lu](mailto:jun_yu_lu@163.com) · 通讯作者：[Xi Li](mailto:lixi@dobot-robots.com)
 
-ARISE 基于 [RLinf](https://github.com/RLinf/RLinf) 开发，代码使用 [Apache License 2.0](LICENSE)。第三方代码归属见 [NOTICE](NOTICE)。
+## 致谢
+
+ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https://github.com/RLinf/RLinf) 的工作之上。RLinf 提供了本报告使用的训练框架和 RLT 基线实现。
+
+[贡献指南](CONTRIBUTING.md) · [提交问题](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose) · [CI 运行记录](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 许可证](LICENSE) · [第三方声明](NOTICE)
 
 [t5-config]: examples/t5_letter_ensemble.yaml
 [tower-config]: examples/robodojo_build_tower.yaml
