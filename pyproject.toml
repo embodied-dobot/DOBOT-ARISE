@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arise"
+version = "0.1.0"
+authors = [{ name = "ARISE Authors" }]
+description = "Anchored Residual Improvement from Successful Experience — a training recipe for RL Token (RLT) on top of RLinf"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+keywords = [
+    "reinforcement-learning",
+    "vision-language-action",
+    "robotics",
+    "rlt",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+]
+
+# This repository is a packaging layer: the RLT worker/model code and the ARISE
+# techniques live in the RLinf git submodule, whose dependencies are installed
+# via RLinf/requirements/install.sh (see README.md). No direct dependencies here.
+dependencies = []
+
+[project.urls]
+"Hugging Face" = "https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05"

@@ -1,0 +1,84 @@
+# ARISE
+
+[English](README.md) | 中文
+
+**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience（基于成功经验的锚定残差改进）——一套让 RL Token（RLT）在实践中稳定、有效训练的训练方案，以可选配置的形式集成在 [RLinf](https://github.com/RLinf/RLinf) 的公开 RLT 实现（RLInf-RLT）之上。
+
+本仓库是 ARISE 技术报告的代码配套，包含：
+
+```
+ARISE/
+├── RLinf/            # RLinf 子模块（RLT worker/model 代码 + ARISE 技术）
+└── examples/         # 任务配置：peg_insertion_side、t5_letter_ensemble、
+                      # robodojo_build_tower
+```
+
+## 技术与配置键
+
+所有技术均为可选，默认保持 RLInf-RLT 原生行为。
+
+| 技术 | 配置键 | 默认值 | 说明 |
+|---|---|---|---|
+| 分路裁剪（Split-Path Clipping） | `algorithm.split_path_clipping` | `false` | Q 项评估 `clip(u)`；BC 项用裁剪前的 `u` 拟合 `clip(anchor)`；参考输入在 conditioning 前先裁剪。 |
+| Critic LayerNorm | `actor.model.critic_layernorm` | `false` | 两个 Q 头的隐藏 Linear 与 ReLU 之间插入 LN。新增 LN 参数需要全新的联合预热。 |
+| 残差 Actor（Residual Actor） | `actor.model.actor_type: residual` | `direct` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`，输出层零初始化；reference dropout 被忽略。`actor.model.residual_scale`（标量或逐坐标）。 |
+| 成功锚点（Success Anchors） | `algorithm.success_anchor` | `false` | 成功 episode 的执行前缀锚定到记录的执行动作，其余锚定到 VLA 参考。 |
+| Chunk 级 gSDE | `actor.model.exploration_type: gsde` | `gaussian` | 仅 rollout 使用的探索噪声 `W·phi`；矩阵每 `actor.model.gsde_share_chunks` 个 chunk 重采；`actor.model.gsde_matrix_sigma` 为矩阵元素标准差。Actor 更新保持普通高斯噪声；评估无噪声。 |
+
+方案执行路径为 `RLTTD3FSDPPolicy`（`algorithm.loss_type: rlt_td3`）+
+`RLTTD3MLPPolicy`（`actor.model.model_type: rlt_td3_mlp_policy`），以及共享的
+`RLTACLossMixin` Critic 损失。
+
+## 注意事项
+
+- **成功锚点的数据要求**：replay 行需要 `success_flags` 字段，默认在接入时由奖励推导（假设单位成功回报 `sum == 1.0`）。绕过接入钩子的自定义内存 replay 构建器必须自行提供该字段。同时要求 `reference_dropout_prob == 0.0`（完整参考）和 batch 中有 `dones`；两项缺失都会明确报错。
+- **锚点逐步语义**：提前终止的 episode 只对执行前缀锚定到记录动作；未执行的尾部步保持 VLA 参考。
+- **Env slot 标识**：gSDE 的按 slot 流以 batch slot 索引作为 env 标识，假设向量化 env 布局稳定。gSDE 流式状态尚未接入 checkpoint。
+- **示例**：`peg_insertion_side.yaml` 组合自公开的 `env/maniskill_rlt` env 配置；`t5_letter_ensemble.yaml` 与 `robodojo_build_tower.yaml` 的 algorithm/model 段完整，env 段标记为 TODO（任务 env 实现不在 upstream RLinf 中）。Peg 配置刻意未包含 stock 的 `rlt_policy_switch` 专家接管段（改用 VLA 交接 + 自主 rollout + 成功锚点）。
+- **动作范围**遵循 stock RLinf 惯例：归一化动作 `[-1, 1]`。
+
+## 数据与参考 VLA
+
+- **ManiSkill Side Peg Insertion**（可完整复现）：参考 VLA 为基于 π0.5、在公开数据集
+  [`RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ`](https://huggingface.co/datasets/RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ)
+  上以 5:1 的前/后交接轨迹比例 BC 训练 5,000 步的模型。预热初始 replay 由该数据集上的冻结 VLA rollout 加 400 条官方演示构成。
+- **T5 · Letter Ensemble**：参考 VLA 为 π0.5 微调 checkpoint，托管于 Hugging Face
+  [`Julian2002/ARISE-T5-VLA-PI05`](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
+  （合格交接率 86.5%，173/200，在完整 200 场景开发集上重测）。任务 env 不在 upstream RLinf 中，需用户自备（见 `examples/t5_letter_ensemble.yaml` 的 TODO 段）。
+- **RoboDojo Build Tower**：参考 VLA 为公开模型 WALL-OSS-1.0-lite，托管于 Hugging Face
+  [`x-square-robot/wall-oss-1.0-lite-robodojo`](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo)
+  （X Square Robot 的 RoboDojo checkpoint）。env 实现同样需用户自备（见
+  `examples/robodojo_build_tower.yaml`）。
+
+预热初始 replay 需要标准的 RLT transition 字段；开启 `success_anchor` 时，行还需要 `success_flags`（默认由奖励推导，或由你的数据构建器提供）。
+
+## 环境搭建
+
+- Python ≥ 3.10（推荐 3.11），训练需要 NVIDIA GPU。
+- 安装 RLinf 环境（依赖、ManiSkill、仿真后端）：
+
+  ```bash
+  cd RLinf
+  bash requirements/install.sh embodied --env maniskill
+  ```
+
+- 配置为 Hydra YAML，经 embodied searchpath 解析。使用默认 searchpath 时，把
+  `EMBODIED_PATH` 指向 RLinf 的 embodied 示例目录：
+
+  ```bash
+  export EMBODIED_PATH=/path/to/ARISE/RLinf/examples/embodiment
+  python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/ARISE/examples/peg_insertion_side.yaml
+  ```
+
+- 复现基座版本：RLinf 子模块钉在 upstream `c663d6f3`（2026-11-29）+ ARISE 技术提交。
+
+## 快速开始
+
+```bash
+cd RLinf && bash requirements/install.sh embodied --env maniskill
+export EMBODIED_PATH=/path/to/ARISE/RLinf/examples/embodiment
+python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/ARISE/examples/peg_insertion_side.yaml
+```
+
+RLinf 子模块为未修改的 upstream 基座（0 ahead）+ ARISE 技术提交；需要时执行
+`git -C RLinf fetch upstream` 同步。

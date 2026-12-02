@@ -1,5 +1,7 @@
 # ARISE
 
+English | [中文](README.zh-CN.md)
+
 **A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience — a training
 recipe that makes RL Token (RLT) training stable and effective in practice,
 integrated as config-selectable techniques on top of [RLinf](https://github.com/RLinf/RLinf)
@@ -62,12 +64,15 @@ shared `RLTACLossMixin` critic loss.
   warm-up replay is built from frozen-VLA rollouts on that dataset plus the 400
   official demonstrations.
 - **T5 · Letter Ensemble**: the reference VLA is a π0.5 fine-tuned checkpoint
-  maintained at [`Julian2002/`](https://huggingface.co/Julian2002) on Hugging
-  Face (link to be updated once uploaded). The task env itself is not part of
+  hosted at [`Julian2002/ARISE-T5-VLA-PI05`](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
+  on Hugging Face (86.5% qualified handoff rate, 173/200, retested on the full
+  200-scenario development bank). The task env itself is not part of
   upstream RLinf and must be provided by the user (see the TODO section in
   `examples/t5_letter_ensemble.yaml`).
 - **RoboDojo Build Tower**: the reference VLA is the publicly available
-  WALL-OSS-1.0-lite model. The env implementation is likewise user-provided
+  WALL-OSS-1.0-lite model, hosted at
+  [`x-square-robot/wall-oss-1.0-lite-robodojo`](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo)
+  on Hugging Face. The env implementation is likewise user-provided
   (see `examples/robodojo_build_tower.yaml`).
 
 Warm-up initial replay must carry the standard RLT transition fields; when
@@ -100,7 +105,8 @@ assuming sparse unit success returns, or provided by your data builder).
 
 ```bash
 cd RLinf && bash requirements/install.sh embodied --env maniskill
-python examples/embodiment/train_embodied_agent.py --config-name /path/to/examples/peg_insertion_side
+export EMBODIED_PATH=/path/to/ARISE/RLinf/examples/embodiment
+python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/ARISE/examples/peg_insertion_side.yaml
 ```
 
 The RLinf submodule is an unmodified upstream base (0 ahead) plus the ARISE
