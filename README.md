@@ -1,12 +1,10 @@
 <div align="center">
 
-# ARISE
-
-**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience
+# Anchored Residual Improvement from Successful Experience (ARISE)
 
 English | [中文](README.zh-CN.md)
 
-📄 Paper (arXiv, coming soon) &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
+📄 Paper (arXiv, coming soon) &nbsp;|&nbsp; 🌐 Project Page (coming soon) &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 [![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
@@ -201,5 +199,14 @@ technique commits; sync it with `git -C RLinf fetch upstream` as needed.
 
 ## Citation
 
-The ARISE technical report is in preparation for arXiv; citation information
-will be added here once it is available.
+The ARISE technical report is in preparation; the arXiv link is coming soon.
+If you use ARISE in your work, please cite:
+
+```bibtex
+@misc{lu2026arise,
+  title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Qian, Cheng and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  year   = {2026},
+  note   = {Technical report, arXiv link coming soon},
+}
+```

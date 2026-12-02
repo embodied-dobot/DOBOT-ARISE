@@ -1,12 +1,10 @@
 <div align="center">
 
-# ARISE
-
-**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience（基于成功经验的锚定残差改进）
+# Anchored Residual Improvement from Successful Experience（ARISE，基于成功经验的锚定残差改进）
 
 [English](README.md) | 中文
 
-📄 论文（arXiv，即将上线） &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
+📄 论文（arXiv，coming soon） &nbsp;|&nbsp; 🌐 项目主页（coming soon） &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 [![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
@@ -139,4 +137,13 @@ RLinf 子模块为未修改的 upstream 基座（0 ahead）+ ARISE 技术提交�
 
 ## 引用
 
-ARISE 技术报告正在筹备 arXiv 版本，引用信息将在上线后补充于此。
+ARISE 技术报告正在筹备中，arXiv 链接 coming soon。如果你在研究中使用了 ARISE，请引用：
+
+```bibtex
+@misc{lu2026arise,
+  title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Qian, Cheng and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  year   = {2026},
+  note   = {Technical report, arXiv link coming soon},
+}
+```
