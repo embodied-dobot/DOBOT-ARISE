@@ -8,7 +8,8 @@ Zhiqiang Wang · Zixuan Feng · Rongfeng Wang · Chuan Xiao · Shuyuan Zheng<br>
 Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></p>
 <p align="center"><sub>＊共同一作　 † 项目负责人　 ‡ 通讯作者</sub></p>
 
-<p align="center"><a href="README.md">English</a> · <b>简体中文</b>　 | 　<a href="#results">结果</a> · <a href="#method">方法</a> · <a href="#start">快速开始</a> · <a href="#release">资源</a> · <a href="#cite">引用</a></p>
+<p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
+<p align="center"><a href="#news">动态</a> · <a href="#examples">示例</a> · <a href="#results">结果</a> · <a href="#method">方法</a> · <a href="#start">快速开始</a> · <a href="#release">资源</a> · <a href="#cite">引用</a> · <a href="#contact">联系</a></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
   <img src="https://img.shields.io/badge/Project_Page-Coming_soon-687585?style=flat-square" alt="Project page coming soon">
@@ -18,16 +19,29 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 
 在 **T5 · Letter Ensemble** 上，ARISE 用 **560 条在线轨迹**达到 **78% 测试成功率**，加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到同一水平。
 
+<a id="news"></a>
+## 项目动态
+
+- **2026-12-01** · 补充技术报告中的 [T5 学习曲线](#results)和 [Critic 预热诊断](#critic-diagnostics)。
+- **2026-11-29** · 加入[三套任务配置](#examples)，并固定包含 ARISE Actor 和训练更新的 RLinf 版本。
+
+<a id="examples"></a>
+## 任务示例
+
+点击任务可查看对应的 YAML 配置。
+
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="132" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani</sub></td>
-<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="132" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo</sub></td>
-<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="132" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill</sub></td>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="112" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · 交接后插入</sub></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="112" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo · 双臂全程</sub></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="112" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill · 交接后插入</sub></td>
 </tr></table>
+
+想看探索噪声的实现，可以对照使用高斯动作噪声的 [T5][t5-config] 和使用 gSDE 的[搭塔][tower-config]：搭塔中每个环境连续两个动作块复用同一噪声矩阵。想看两阶段训练流程，可以从 ManiSkill 插销的 [RL Token 训练配置][peg-stage1] 和 [TD3 训练配置][peg-stage2] 入手。
 
 <a id="results"></a>
 ## 实验结果
 
-<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="660" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
+<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="580" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
 
 | 任务 | 策略接管范围 | 冻结 VLA | ARISE 预热后 | ARISE 在线训练后 |
 |:--|:--|--:|--:|:--|
@@ -54,6 +68,7 @@ Actor 接收 RL Token、机器人本体状态以及冻结 VLA 的参考动作块
 
 报告中的 T5 和 Peg 使用高斯探索。搭塔示例采用 gSDE，`n=2`，矩阵元素标准差为 `0.1`。当前发布实现中的 gSDE 用于采样，Actor 更新沿用 TD3 配置中的高斯动作噪声。
 
+<a id="critic-diagnostics"></a>
 <details>
 <summary><strong>T5 的 Critic 为何失稳？</strong></summary>
 
@@ -124,7 +139,7 @@ source RLinf/.venv/bin/activate
 [T5 模型页][t5-model]提供 FP32 动作权重（`source19.npz`）及清单。**86.5%**（173/200）是 VLA 从完整场景到达合格交接状态的比例；结果表中的 **28%** 是从固定交接起点出发完成插入的成功率。
 
 <a id="cite"></a>
-## 引用与联系
+## 引用
 
 ```bibtex
 @misc{lu2026arise,
@@ -135,13 +150,18 @@ source RLinf/.venv/bin/activate
 }
 ```
 
-第一作者：[Junyu Lu](mailto:jun_yu_lu@163.com) · 通讯作者：[Xi Li](mailto:lixi@dobot-robots.com)
-
 ## 致谢
 
 ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https://github.com/RLinf/RLinf) 的工作之上。RLinf 提供了本报告使用的训练框架和 RLT 基线实现。
 
-[贡献指南](CONTRIBUTING.md) · [提交问题](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose) · [CI 运行记录](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 许可证](LICENSE) · [第三方声明](NOTICE)
+[贡献指南](CONTRIBUTING.md) · [CI 运行记录](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 许可证](LICENSE) · [第三方声明](NOTICE)
+
+<a id="contact"></a>
+## 联系我们
+
+- **论文与研究交流** · 第一作者 Junyu Lu，[jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · 通讯作者 Xi Li，[lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
+- **项目咨询** · Dobot 上海工程团队，[embodied@dobot-robots.com](mailto:embodied@dobot-robots.com)
+- **问题反馈与功能建议** · [GitHub Issues](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose)
 
 [t5-config]: examples/t5_letter_ensemble.yaml
 [tower-config]: examples/robodojo_build_tower.yaml
