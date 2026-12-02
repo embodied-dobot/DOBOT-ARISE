@@ -6,9 +6,9 @@
   <title>ARISE · Understanding Failure Modes and Improving the Performance of RLT in Practice</title>
   <meta name="description" content="How can online reinforcement learning refine a frozen robot policy? Explore the ARISE study through recorded manipulation trajectories, learning curves and the training method.">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=rollouts2">
+  <link rel="stylesheet" href="style.css?v=paired-curves">
   <script src="demo.js?v=rollouts2" defer></script>
-  <script src="curves.js" defer></script>
+  <script src="curves.js?v=paired-curves" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,20 +33,19 @@
         </div>
       </div>
       <figure class="theater" aria-label="Recorded simulation rollouts">
-        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboDojo</span></div>
+        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboFineMani</span></div>
         <div class="screen">
-          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/tower-poster.webp" aria-label="Build Tower simulation rollout">
-            <source src="assets/tower-rollout.mp4" type="video/mp4">
-            <a href="assets/tower-rollout.mp4">Download the Build Tower recording</a>
+          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/t5-arise-r100-poster.webp" aria-label="Letter Ensemble simulation rollout">
+            <source src="assets/t5-arise-r100-rollout.mp4" type="video/mp4">
+            <a href="assets/t5-arise-r100-rollout.mp4">Download the Letter Ensemble recording</a>
           </video>
         </div>
         <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
-          <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" data-credit="Frozen WALL policy" aria-pressed="true">Build Tower</button>
-          <button type="button" data-task="t5" data-src="assets/t5-rollout.mp4" data-poster="assets/t5-poster.webp" data-suite="RoboFineMani" data-credit="Frozen VLA policy · external and wrist cameras" aria-pressed="false">Letter Ensemble</button>
-          <button type="button" data-task="peg" data-src="assets/peg-rollout.mp4" data-poster="assets/peg-poster.webp" data-suite="ManiSkill" data-credit="Expert demonstration replay" aria-pressed="false">Side Peg Insertion</button>
+          <button type="button" data-task="t5" data-src="assets/t5-arise-r100-rollout.mp4" data-poster="assets/t5-arise-r100-poster.webp" data-suite="RoboFineMani" data-credit="ARISE · Round 100 · post-handoff insertion" aria-pressed="true">Letter Ensemble</button>
+          <button type="button" data-task="tower" disabled title="Round 15 recording in progress">Build Tower</button>
+          <button type="button" data-task="peg" disabled title="Trained VLA recording in progress">Side Peg Insertion</button>
         </div>
-        <figcaption><span id="rollout-credit">Frozen WALL policy</span><a id="video-file" href="assets/tower-rollout.mp4">Open video</a></figcaption>
-        <noscript><p><a href="assets/t5-rollout.mp4">Letter Ensemble video</a> · <a href="assets/peg-rollout.mp4">Side Peg Insertion video</a></p></noscript>
+        <figcaption><span id="rollout-credit">ARISE · Round 100 · post-handoff insertion</span><a id="video-file" href="assets/t5-arise-r100-rollout.mp4">Open video</a></figcaption>
       </figure>
     </section>
 
@@ -73,14 +72,17 @@
           <p class="small">Normalized area under the test success curve, rounds 0–100.</p>
         </div>
         <div class="chart-card">
-          <div class="chart-tools"><div id="curve-mode" class="segmented" role="group" aria-label="Curve metric">
-            <button data-mode="test" aria-pressed="true" type="button">Test</button><button data-mode="training" aria-pressed="false" type="button">Training</button>
-          </div><button type="button" class="text-button" id="curve-replay">Replay</button></div>
-          <p class="plot-legend"><span class="key arise">ARISE</span><span class="key rlinf">RLInf-RLT + LayerNorm</span></p>
-          <div class="plot-area"><canvas id="curve-canvas" role="img" aria-label="T5 success rate against online episodes. Move the checkpoint slider to read measured values."></canvas></div>
-          <div class="chart-inspect"><label for="curve-point">Checkpoint</label><input id="curve-point" type="range" min="0" max="20" value="0"><output id="curve-readout" for="curve-point"></output></div>
-          <p id="curve-note" class="small">Test success on 100 fixed post-handoff starts with exploration disabled.</p>
-          <details class="chart-values"><summary>Measured values</summary><div class="value-scroll"><table id="curve-table"><thead><tr><th scope="col">Episodes</th><th scope="col">Round</th><th scope="col">ARISE</th><th scope="col">RLInf-RLT + LN</th></tr></thead><tbody></tbody></table></div><a href="data/t5-learning-curves.json">Download curve data</a></details>
+          <div class="chart-tools">
+            <p class="plot-legend"><span class="key arise">ARISE</span><span class="key rlinf">RLInf-RLT + LayerNorm</span></p>
+            <button type="button" class="text-button" id="curve-replay">Replay both</button>
+          </div>
+          <div class="plot-pair" id="curve-pair">
+            <figure><h3>Training success</h3><div class="plot-area"><canvas data-curve="training" role="img" tabindex="0" aria-label="Training success in five-round windows. Use the arrow keys to inspect both plots."></canvas></div><figcaption>Mean over five training rounds</figcaption></figure>
+            <figure><h3>Test success</h3><div class="plot-area"><canvas data-curve="test" role="img" tabindex="0" aria-label="Test success on 100 fixed starts. Use the arrow keys to inspect both plots."></canvas></div><figcaption>100 fixed starts · exploration off</figcaption></figure>
+          </div>
+          <div class="chart-inspect"><label for="curve-point">Checkpoint</label><input id="curve-point" type="range" min="0" max="20" value="7"><output id="curve-readout" for="curve-point"></output></div>
+          <p id="curve-note" class="small" role="status"></p>
+          <details class="chart-values"><summary>Measured values</summary><div class="value-scroll"><table id="curve-table"><thead><tr><th rowspan="2" scope="col">Episodes</th><th colspan="2" scope="colgroup">Training (%)</th><th colspan="2" scope="colgroup">Test (%)</th></tr><tr><th>ARISE</th><th>RLInf-RLT + LN</th><th>ARISE</th><th>RLInf-RLT + LN</th></tr></thead><tbody></tbody></table></div><a href="data/t5-learning-curves.json">Download curve data</a></details>
           <noscript><a href="data/t5-learning-curves.json">Read the training and test measurements</a></noscript>
         </div>
       </div>
@@ -100,7 +102,7 @@
       <div class="section-intro"><div><p class="overline">Benchmarks</p><h2 id="bench-title">Precision manipulation</h2></div><p>Closed-loop test success with exploration disabled. Each policy is evaluated on the same starts within its task.</p></div>
       <div class="trials">
         <article><img src="assets/t5_letter_ensemble.png" alt="A robot aligns a letter above a wooden slot" width="224" height="224" loading="lazy"><div class="trial-info"><p class="section-label">RoboFineMani</p><h3>T5 · Letter Ensemble</h3><p>Post-handoff insertion · 100 starts</p></div><dl><div><dt>Frozen VLA</dt><dd>28%</dd></div><div><dt>ARISE · Round 100</dt><dd>86%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/t5_letter_ensemble.yaml" aria-label="T5 task configuration">Config</a></article>
-        <article><img src="assets/robodojo_build_tower.png" alt="Two robot arms assemble a tabletop tower" width="640" height="480" loading="lazy"><div class="trial-info"><p class="section-label">RoboDojo</p><h3>Build Tower</h3><p>Full bimanual episode · 50 layouts</p></div><dl><div><dt>Frozen VLA</dt><dd>60%</dd></div><div><dt>ARISE · Round 20</dt><dd>72%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml" aria-label="Build Tower task configuration">Config</a></article>
+        <article><img src="assets/robodojo_build_tower.png" alt="Two robot arms assemble a tabletop tower" width="640" height="480" loading="lazy"><div class="trial-info"><p class="section-label">RoboDojo</p><h3>Build Tower</h3><p>Full bimanual episode · 50 layouts</p></div><dl><div><dt>Frozen VLA</dt><dd>60%</dd></div><div><dt>ARISE · Round 15</dt><dd>74%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml" aria-label="Build Tower task configuration">Config</a></article>
         <article><img src="assets/peg_insertion.png" alt="A robot gripper inserts a peg into a side-facing hole" width="384" height="384" loading="lazy"><div class="trial-info"><p class="section-label">ManiSkill</p><h3>Side Peg Insertion</h3><p>Post-handoff insertion · 100 starts</p></div><dl><div><dt>Frozen VLA</dt><dd>86%</dd></div><div><dt>ARISE · Round 120</dt><dd>99%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/peg_insertion_side.yaml" aria-label="Side Peg Insertion task configuration">Config</a></article>
       </div>
     </div></section>

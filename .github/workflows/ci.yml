@@ -62,6 +62,7 @@ jobs:
                   super().__init__()
                   self.assets = set()
                   self.videos = set()
+                  self.tasks = set()
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
@@ -71,12 +72,15 @@ jobs:
                           if not (url.scheme or url.netloc) and url.path:
                               self.assets.add(url.path)
                   if tag == "button" and attrs.get("data-task"):
-                      self.videos.add(attrs["data-src"])
+                      self.tasks.add(attrs["data-task"])
+                      if "disabled" not in attrs:
+                          self.videos.add(attrs["data-src"])
 
           docs = Path("docs")
           page = ProjectPage()
           page.feed((docs / "index.html").read_text(encoding="utf-8"))
-          assert len(page.videos) == 3, "Expected all three task recordings"
+          assert page.tasks == {"t5", "tower", "peg"}
+          assert page.videos, "Expected a playable rollout"
           for video in page.videos:
               with (docs / video).open("rb") as handle:
                   assert handle.read(12)[4:8] == b"ftyp", f"Invalid MP4 or LFS pointer: {video}"
