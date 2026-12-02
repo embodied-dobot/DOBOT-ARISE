@@ -2,6 +2,9 @@
 
 English | [中文](README.zh-CN.md)
 
+[![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
+[![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
+
 **A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience — a training
 recipe that makes RL Token (RLT) training stable and effective in practice,
 integrated as config-selectable techniques on top of [RLinf](https://github.com/RLinf/RLinf)
@@ -12,9 +15,80 @@ This repository is the code companion of the ARISE technical report. It contains
 ```
 ARISE/
 ├── RLinf/            # RLinf submodule (RLT worker/model code + ARISE techniques)
-└── examples/         # Task configs: peg_insertion_side, t5_letter_ensemble,
-                      # robodojo_build_tower
+├── examples/         # Task configs: peg_insertion_side, t5_letter_ensemble,
+│                     # robodojo_build_tower
+└── assets/           # Figures from the technical report
 ```
+
+![The five techniques in ARISE](assets/arise_method_overview.png)
+
+## Why ARISE?
+
+RLT keeps the VLA frozen and learns a small actor–critic over a compact token
+readout of its features, but in our experiments on new tasks the stock
+RLInf-RLT recipe can fail to learn at all. The report analyzes two failure
+modes in controlled experiments:
+
+- **Critic hacking.** The Actor maximizes Q in action regions where the Critic
+  is never supervised, and TD bootstrapping amplifies the inflated estimates.
+  During warm-up on T5 · Letter Ensemble, mean Q on a fixed batch climbs to
+  2.18×10⁶ although episode returns are bounded by 1, the action-gradient norm
+  reaches ~1.24×10⁵, and the Q term overwhelms the BC term by five orders of
+  magnitude — post-warm-up test success collapses to 0%. Disabling the Q term
+  keeps the same Critic stable throughout warm-up, isolating the cause. Critic
+  LayerNorm keeps mean Q below 1 across all 30,000 warm-up updates and restores
+  a balanced Q/BC loss ratio (0.081 vs. 0.076).
+- **Failed capability inheritance.** Asking a lightweight MLP to reconstruct
+  complete action chunks from compact features forces it to relearn what the
+  VLA already knows. On RoboDojo Build Tower (1,050-step episodes), the Direct
+  Actor never closes its right gripper, times out on all 20 matched layouts,
+  and never succeeds in 20 training rounds — even though the frozen VLA
+  completes 60% of the test layouts. The Residual Actor keeps that capability
+  through a skip connection and learns only bounded corrections.
+
+![Critic hacking diagnostics on T5](assets/critic_layernorm_diagnostics.png)
+
+*Left: Critic dynamics during warm-up. RLInf-RLT's mean Q and TD error explode
+(dashed); disabling the Q term (dash-dotted, w_Q=0) keeps the same Critic
+stable, ruling out standalone TD divergence; Critic LayerNorm (solid) prevents
+the inflation. Right: post-warm-up test success and Actor diagnostics at 30k
+updates.*
+
+## Results
+
+### T5 · Letter Ensemble (critical phase, 100 fixed test starts)
+
+| Method | VLA | R0 (0 eps) | R35 (560 eps) | R75 (1,200 eps) | R100 (1,600 eps) | nAUC (R0–100) |
+|---|---|---|---|---|---|---|
+| RLInf-RLT | 28% | 0% | — | — | — | — |
+| + Critic LayerNorm | 28% | 29% | 52% | 78% | 82% | 63.27% |
+| + Split-Path Clipping | 28% | 26% | 56% | 79% | 81% | 63.88% |
+| + Residual Actor | 28% | 29% | 61% | 81% | 83% | 68.65% |
+| + Success Anchors (**ARISE**) | 28% | **35%** | **78%** | 80% | **86%** | **70.78%** |
+
+ARISE reaches 78% test success with only 560 online episodes — less than half
+the 1,200 episodes RLInf-RLT + Critic LayerNorm needs for a comparable rate —
+and 86% at round 100.
+
+![Training and test success on T5](assets/t5_teaser.png)
+
+### RoboDojo Build Tower (full episode, 50 fixed test layouts)
+
+| Method | VLA | R0 | R5 | R10 | R15 | R20 |
+|---|---|---|---|---|---|---|
+| RLInf-RLT | 60% | 0% | 0% | 0% | 0% | 0% |
+| **ARISE** | 60% | 66% | 64% | 68% | **74%** | 72% |
+
+### ManiSkill Side Peg Insertion (critical phase, 100 fixed test starts)
+
+| Method | VLA | R0 (0 eps) | R30 (480 eps) | R50 (800 eps) | R100 (1,600 eps) | R120 (1,920 eps) |
+|---|---|---|---|---|---|---|
+| RLInf-RLT | 86% | 89% | 91% | 94% | 92% | 97% |
+| **ARISE** | 86% | 92% | 93% | 97% | 96% | **99%** |
+
+On RLInf-RLT's original benchmark both methods train stably; ARISE matches or
+exceeds the baseline at every checkpoint, confirming its modifications do not
+degrade tasks where the baseline already works.
 
 ## Techniques and config keys
 
@@ -117,3 +191,8 @@ python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/
 
 The RLinf submodule is an unmodified upstream base (0 ahead) plus the ARISE
 technique commits; sync it with `git -C RLinf fetch upstream` as needed.
+
+## Citation
+
+The ARISE technical report is in preparation for arXiv; citation information
+will be added here once it is available.
