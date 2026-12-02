@@ -1,0 +1,8 @@
+# GitHub Pages / Jekyll configuration
+title: DOBOT ARISE
+description: >-
+  Dobot Shanghai Engineering Team — VLA models, limb motion control,
+  and imitation learning for next-generation robots.
+theme: jekyll-theme-cayman
+show_downloads: false
+lang: en
