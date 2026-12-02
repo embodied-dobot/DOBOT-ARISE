@@ -1,71 +1,69 @@
-const tasks = {
-  tower: { title: 'Build Tower', benchmark: 'RoboDojo' },
-  t5: { title: 'Letter Ensemble', benchmark: 'RoboFineMani' },
-  peg: { title: 'Side Peg Insertion', benchmark: 'ManiSkill' },
-};
+const video = document.getElementById('rollout-video');
 const gallery = document.getElementById('demo-tasks');
-const controls = document.getElementById('demo-controls');
-const image = document.getElementById('rollout-frame');
-const label = document.getElementById('frame-label');
-const play = document.getElementById('play-frame');
-const slider = document.getElementById('frame-number');
-const maxFrame = Number(slider.max);
-let task = 'tower';
-let frame = 1;
-let timer = null;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function showFrame(next) {
-  frame = next;
-  const { benchmark, title } = tasks[task];
-  image.src = `assets/${task}-${frame}.webp`;
-  image.alt = `${benchmark} ${title} rollout, frame ${frame} of ${maxFrame}`;
-  label.textContent = `${benchmark} · Frame ${frame} of ${maxFrame}`;
-  slider.value = String(frame);
-  slider.setAttribute('aria-valuetext', `Frame ${frame} of ${maxFrame}`);
+function playPreview() {
+  if (reducedMotion.matches || document.hidden) return;
+  // Native controls stay available when the browser or the visitor pauses playback.
+  video.play().catch(() => {});
 }
 
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  play.textContent = frame === maxFrame ? 'Replay' : 'Play';
-}
+if (video && gallery) {
+  const buttons = [...gallery.querySelectorAll('button[data-src]')];
+  const source = video.querySelector('source');
+  const credit = document.getElementById('rollout-credit');
+  const suite = document.getElementById('rollout-suite');
+  const download = document.getElementById('video-file');
+  gallery.hidden = false;
+  video.loop = !reducedMotion.matches;
 
-const buttons = gallery.querySelectorAll('button');
-function preload(selected) {
-  for (let step = 1; step <= maxFrame; step++) {
-    const preview = new Image();
-    preview.src = `assets/${selected}-${step}.webp`;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      video.pause();
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      source.src = button.dataset.src;
+      video.poster = button.dataset.poster;
+      video.setAttribute('aria-label', button.textContent + ' simulation rollout');
+      suite.textContent = button.dataset.suite;
+      credit.textContent = button.dataset.credit;
+      download.href = button.dataset.src;
+      video.load();
+      playPreview();
+    });
+  }
+
+  reducedMotion.addEventListener('change', () => {
+    video.loop = !reducedMotion.matches;
+    if (reducedMotion.matches) video.pause();
+  });
+  if ('IntersectionObserver' in window) {
+    let firstView = true;
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (firstView) {
+        firstView = false;
+        playPreview();
+      }
+    });
+    visibility.observe(video);
   }
 }
 
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    task = button.dataset.task;
-    for (const sibling of buttons) {
-      sibling.setAttribute('aria-pressed', String(sibling === button));
+const copy = document.getElementById('copy');
+if (navigator.clipboard && window.isSecureContext && copy) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('bibtex'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Citation selected';
     }
-    showFrame(1);
-    stop();
-    preload(task);
   });
 }
-slider.addEventListener('input', () => {
-  showFrame(Number(slider.value));
-  stop();
-});
-play.addEventListener('click', () => {
-  if (timer !== null) {
-    stop();
-    return;
-  }
-  if (frame === maxFrame) showFrame(1);
-  play.textContent = 'Pause';
-  timer = setInterval(() => {
-    showFrame(frame + 1);
-    if (frame === maxFrame) stop();
-  }, 750);
-});
-
-preload(task);
-gallery.hidden = false;
-controls.hidden = false;

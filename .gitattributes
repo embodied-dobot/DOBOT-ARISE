@@ -42,3 +42,6 @@
 
 # Language stats
 docs/** linguist-documentation
+
+# Pages serves the three compressed demonstration videos directly from Git.
+docs/assets/*-rollout.mp4 -filter -diff -merge -text

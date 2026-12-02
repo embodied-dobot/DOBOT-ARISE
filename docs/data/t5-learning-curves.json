@@ -1,0 +1,277 @@
+{
+  "task": "T5 · Letter Ensemble",
+  "figure": "Figure 1",
+  "units": "percent",
+  "episodesPerRound": 16,
+  "labels": {
+    "arise": "ARISE",
+    "baseline": "RLInf-RLT + LayerNorm",
+    "vla": "Frozen VLA"
+  },
+  "trainingWindowRounds": 5,
+  "testRolloutsPerCheckpoint": 100,
+  "frozenVlaTest": 28,
+  "testThreshold": 78,
+  "firstAtThreshold": {
+    "arise": 560,
+    "baseline": 1200
+  },
+  "testNormalizedAuc": {
+    "arise": 70.775,
+    "baseline": 63.275
+  },
+  "testNormalizedAucPublished": {
+    "arise": "70.78%",
+    "baseline": "63.27%"
+  },
+  "training": [
+    {
+      "round": 5,
+      "episodes": 80,
+      "arise": 28.75,
+      "baseline": 22.5
+    },
+    {
+      "round": 10,
+      "episodes": 160,
+      "arise": 41.25,
+      "baseline": 31.25
+    },
+    {
+      "round": 15,
+      "episodes": 240,
+      "arise": 40.0,
+      "baseline": 31.25
+    },
+    {
+      "round": 20,
+      "episodes": 320,
+      "arise": 46.25,
+      "baseline": 38.75
+    },
+    {
+      "round": 25,
+      "episodes": 400,
+      "arise": 47.5,
+      "baseline": 48.75
+    },
+    {
+      "round": 30,
+      "episodes": 480,
+      "arise": 52.5,
+      "baseline": 40.0
+    },
+    {
+      "round": 35,
+      "episodes": 560,
+      "arise": 57.5,
+      "baseline": 47.5
+    },
+    {
+      "round": 40,
+      "episodes": 640,
+      "arise": 67.5,
+      "baseline": 51.25
+    },
+    {
+      "round": 45,
+      "episodes": 720,
+      "arise": 80.0,
+      "baseline": 52.5
+    },
+    {
+      "round": 50,
+      "episodes": 800,
+      "arise": 88.75,
+      "baseline": 40.0
+    },
+    {
+      "round": 55,
+      "episodes": 880,
+      "arise": 80.0,
+      "baseline": 66.25
+    },
+    {
+      "round": 60,
+      "episodes": 960,
+      "arise": 85.0,
+      "baseline": 78.75
+    },
+    {
+      "round": 65,
+      "episodes": 1040,
+      "arise": 88.75,
+      "baseline": 71.25
+    },
+    {
+      "round": 70,
+      "episodes": 1120,
+      "arise": 87.5,
+      "baseline": 68.75
+    },
+    {
+      "round": 75,
+      "episodes": 1200,
+      "arise": 82.5,
+      "baseline": 78.75
+    },
+    {
+      "round": 80,
+      "episodes": 1280,
+      "arise": 86.25,
+      "baseline": 76.25
+    },
+    {
+      "round": 85,
+      "episodes": 1360,
+      "arise": 86.25,
+      "baseline": 82.5
+    },
+    {
+      "round": 90,
+      "episodes": 1440,
+      "arise": 91.25,
+      "baseline": 86.25
+    },
+    {
+      "round": 95,
+      "episodes": 1520,
+      "arise": 92.5,
+      "baseline": 90.0
+    },
+    {
+      "round": 100,
+      "episodes": 1600,
+      "arise": 91.25,
+      "baseline": 91.25
+    }
+  ],
+  "test": [
+    {
+      "round": 0,
+      "episodes": 0,
+      "arise": 35.0,
+      "baseline": 29.0
+    },
+    {
+      "round": 5,
+      "episodes": 80,
+      "arise": 39.0,
+      "baseline": 42.0
+    },
+    {
+      "round": 10,
+      "episodes": 160,
+      "arise": 50.0,
+      "baseline": 52.0
+    },
+    {
+      "round": 15,
+      "episodes": 240,
+      "arise": 52.0,
+      "baseline": 51.0
+    },
+    {
+      "round": 20,
+      "episodes": 320,
+      "arise": 62.0,
+      "baseline": 52.0
+    },
+    {
+      "round": 25,
+      "episodes": 400,
+      "arise": 63.0,
+      "baseline": 49.0
+    },
+    {
+      "round": 30,
+      "episodes": 480,
+      "arise": 61.0,
+      "baseline": 51.0
+    },
+    {
+      "round": 35,
+      "episodes": 560,
+      "arise": 78.0,
+      "baseline": 52.0
+    },
+    {
+      "round": 40,
+      "episodes": 640,
+      "arise": 72.0,
+      "baseline": 63.0
+    },
+    {
+      "round": 45,
+      "episodes": 720,
+      "arise": 74.0,
+      "baseline": 65.0
+    },
+    {
+      "round": 50,
+      "episodes": 800,
+      "arise": 73.0,
+      "baseline": 64.0
+    },
+    {
+      "round": 55,
+      "episodes": 880,
+      "arise": 76.0,
+      "baseline": 60.0
+    },
+    {
+      "round": 60,
+      "episodes": 960,
+      "arise": 79.0,
+      "baseline": 72.0
+    },
+    {
+      "round": 65,
+      "episodes": 1040,
+      "arise": 79.0,
+      "baseline": 73.0
+    },
+    {
+      "round": 70,
+      "episodes": 1120,
+      "arise": 81.0,
+      "baseline": 75.0
+    },
+    {
+      "round": 75,
+      "episodes": 1200,
+      "arise": 80.0,
+      "baseline": 78.0
+    },
+    {
+      "round": 80,
+      "episodes": 1280,
+      "arise": 83.0,
+      "baseline": 75.0
+    },
+    {
+      "round": 85,
+      "episodes": 1360,
+      "arise": 80.0,
+      "baseline": 75.0
+    },
+    {
+      "round": 90,
+      "episodes": 1440,
+      "arise": 85.0,
+      "baseline": 77.0
+    },
+    {
+      "round": 95,
+      "episodes": 1520,
+      "arise": 88.0,
+      "baseline": 84.0
+    },
+    {
+      "round": 100,
+      "episodes": 1600,
+      "arise": 86.0,
+      "baseline": 82.0
+    }
+  ]
+}

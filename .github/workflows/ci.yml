@@ -61,28 +61,25 @@ jobs:
               def __init__(self):
                   super().__init__()
                   self.assets = set()
-                  self.tasks = set()
-                  self.frames = None
+                  self.videos = set()
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
-                  for key in ("src", "href", "poster"):
+                  for key in ("src", "href", "poster", "data-src", "data-poster"):
                       if attrs.get(key):
                           url = urlsplit(attrs[key])
                           if not (url.scheme or url.netloc) and url.path:
                               self.assets.add(url.path)
-                  if tag == "button" and "data-task" in attrs:
-                      self.tasks.add(attrs["data-task"])
-                  if attrs.get("id") == "frame-number":
-                      self.frames = int(attrs["max"])
+                  if tag == "button" and attrs.get("data-task"):
+                      self.videos.add(attrs["data-src"])
 
           docs = Path("docs")
           page = ProjectPage()
           page.feed((docs / "index.html").read_text(encoding="utf-8"))
-          if page.tasks:
-              assert page.frames and page.frames > 0, "Rollout frame count is missing"
-              page.assets.update(f"assets/{task}-{frame}.webp" for task in page.tasks
-                                 for frame in range(1, page.frames + 1))
+          assert len(page.videos) == 3, "Expected all three task recordings"
+          for video in page.videos:
+              with (docs / video).open("rb") as handle:
+                  assert handle.read(12)[4:8] == b"ftyp", f"Invalid MP4 or LFS pointer: {video}"
           missing = sorted(asset for asset in page.assets if not (docs / asset).is_file())
           assert not missing, f"Missing project-page assets: {', '.join(missing)}"
           print(f"Checked {len(page.assets)} project-page assets")
