@@ -7,7 +7,7 @@
   <meta name="description" content="How can online reinforcement learning refine a frozen robot policy? Explore the ARISE study through recorded manipulation trajectories, learning curves and the training method.">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=paired-inset">
-  <script src="demo.js?v=rollouts2" defer></script>
+  <script src="demo.js?v=task-videos" defer></script>
   <script src="curves.js?v=paired-curves" defer></script>
 </head>
 <body>
@@ -33,19 +33,19 @@
         </div>
       </div>
       <figure class="theater" aria-label="Recorded simulation rollouts">
-        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboFineMani</span></div>
+        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboDojo</span></div>
         <div class="screen">
-          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/t5-arise-r100-poster.webp" aria-label="Letter Ensemble simulation rollout">
-            <source src="assets/t5-arise-r100-rollout.mp4" type="video/mp4">
-            <a href="assets/t5-arise-r100-rollout.mp4">Download the Letter Ensemble recording</a>
+          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/tower-poster.webp" aria-label="Build Tower simulation rollout">
+            <source src="assets/tower-rollout.mp4" type="video/mp4">
+            <a href="assets/tower-rollout.mp4">Download the Build Tower video</a>
           </video>
         </div>
         <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
-          <button type="button" data-task="t5" data-src="assets/t5-arise-r100-rollout.mp4" data-poster="assets/t5-arise-r100-poster.webp" data-suite="RoboFineMani" data-credit="ARISE · Round 100 · post-handoff insertion" aria-pressed="true">Letter Ensemble</button>
-          <button type="button" data-task="tower" disabled title="Round 15 recording in progress">Build Tower</button>
-          <button type="button" data-task="peg" disabled title="Trained VLA recording in progress">Side Peg Insertion</button>
+          <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" aria-pressed="true">Build Tower</button>
+          <button type="button" data-task="t5" data-src="assets/t5-rollout.mp4" data-poster="assets/t5-poster.webp" data-suite="RoboFineMani" aria-pressed="false">Letter Ensemble</button>
+          <button type="button" data-task="peg" disabled>Side Peg Insertion</button>
         </div>
-        <figcaption><span id="rollout-credit">ARISE · Round 100 · post-handoff insertion</span><a id="video-file" href="assets/t5-arise-r100-rollout.mp4">Open video</a></figcaption>
+        <noscript><p><a href="assets/t5-rollout.mp4">Letter Ensemble video</a></p></noscript>
       </figure>
     </section>
 

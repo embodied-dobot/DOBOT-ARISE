@@ -11,9 +11,7 @@ function playPreview() {
 if (video && gallery) {
   const buttons = [...gallery.querySelectorAll('button[data-src]')];
   const source = video.querySelector('source');
-  const credit = document.getElementById('rollout-credit');
   const suite = document.getElementById('rollout-suite');
-  const download = document.getElementById('video-file');
   gallery.hidden = false;
   video.loop = !reducedMotion.matches;
 
@@ -26,8 +24,6 @@ if (video && gallery) {
       video.poster = button.dataset.poster;
       video.setAttribute('aria-label', button.textContent + ' simulation rollout');
       suite.textContent = button.dataset.suite;
-      credit.textContent = button.dataset.credit;
-      download.href = button.dataset.src;
       video.load();
       playPreview();
     });
