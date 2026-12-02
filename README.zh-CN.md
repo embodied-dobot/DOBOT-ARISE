@@ -22,8 +22,7 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 <a id="news"></a>
 ## 项目动态
 
-- **2026-12-01** · 补充技术报告中的 [T5 学习曲线](#results)和 [Critic 预热诊断](#critic-diagnostics)。
-- **2026-11-29** · 加入[三套任务配置](#examples)，并固定包含 ARISE Actor 和训练更新的 RLinf 版本。
+- **2026-12-02** · 我们发布了 ARISE 的算法实现 v0.1 版本。
 
 <a id="examples"></a>
 ## 任务示例
@@ -31,9 +30,9 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 点击任务可查看对应的 YAML 配置。
 
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="112" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · 交接后插入</sub></td>
-<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="112" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo · 双臂全程</sub></td>
-<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="112" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill · 交接后插入</sub></td>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · 交接后插入</sub></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo · 双臂全程</sub></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill · 交接后插入</sub></td>
 </tr></table>
 
 想看探索噪声的实现，可以对照使用高斯动作噪声的 [T5][t5-config] 和使用 gSDE 的[搭塔][tower-config]：搭塔中每个环境连续两个动作块复用同一噪声矩阵。想看两阶段训练流程，可以从 ManiSkill 插销的 [RL Token 训练配置][peg-stage1] 和 [TD3 训练配置][peg-stage2] 入手。
@@ -41,7 +40,7 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 <a id="results"></a>
 ## 实验结果
 
-<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="580" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
+<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="520" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
 
 | 任务 | 策略接管范围 | 冻结 VLA | ARISE 预热后 | ARISE 在线训练后 |
 |:--|:--|--:|--:|:--|
@@ -154,7 +153,7 @@ source RLinf/.venv/bin/activate
 
 ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https://github.com/RLinf/RLinf) 的工作之上。RLinf 提供了本报告使用的训练框架和 RLT 基线实现。
 
-[贡献指南](CONTRIBUTING.md) · [CI 运行记录](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 许可证](LICENSE) · [第三方声明](NOTICE)
+[Apache 2.0 许可证](LICENSE)
 
 <a id="contact"></a>
 ## 联系我们

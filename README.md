@@ -22,8 +22,7 @@ On **T5 · Letter Ensemble**, ARISE reaches **78% test success in 560 online epi
 <a id="news"></a>
 ## What's NEW!
 
-- **2026-12-01** · Added the [T5 learning curves](#results) and [Critic warm-up diagnostics](#critic-diagnostics) from the technical report.
-- **2026-11-29** · Added [three task recipes](#examples) and pinned the RLinf implementation of the ARISE Actor and training updates.
+- **2026-12-02** · We released v0.1 of the ARISE algorithm implementation.
 
 <a id="examples"></a>
 ## Examples
@@ -31,9 +30,9 @@ On **T5 · Letter Ensemble**, ARISE reaches **78% test success in 560 online epi
 Select a task to open its YAML recipe.
 
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="112" alt="A gripper aligns a letter with its slot"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · Post-handoff insertion</sub></td>
-<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="112" alt="Two robot arms assemble a tower"><br><b>Build Tower</b></a><br><sub>RoboDojo · Bimanual rollout</sub></td>
-<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="112" alt="A robot guides a peg into a side-facing hole"><br><b>Side Peg Insertion</b></a><br><sub>ManiSkill · Post-handoff insertion</sub></td>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="A gripper aligns a letter with its slot"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · Post-handoff insertion</sub></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="Two robot arms assemble a tower"><br><b>Build Tower</b></a><br><sub>RoboDojo · Bimanual rollout</sub></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="A robot guides a peg into a side-facing hole"><br><b>Side Peg Insertion</b></a><br><sub>ManiSkill · Post-handoff insertion</sub></td>
 </tr></table>
 
 For an exploration example, compare [T5][t5-config], which uses Gaussian action noise, with [Build Tower][tower-config], where each environment reuses its gSDE matrix for two action chunks. For the two-stage RLT training workflow, see the ManiSkill Peg configurations for [RL Token training][peg-stage1] and [TD3 training][peg-stage2].
@@ -41,7 +40,7 @@ For an exploration example, compare [T5][t5-config], which uses Gaussian action 
 <a id="results"></a>
 ## Results
 
-<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="580" alt="T5 training and test success versus online episodes"></a></p>
+<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="520" alt="T5 training and test success versus online episodes"></a></p>
 
 | Benchmark | What the policy controls | Frozen VLA | ARISE after warm-up | ARISE online |
 |:--|:--|--:|--:|:--|
@@ -154,7 +153,7 @@ The [T5 model card][t5-model] lists the FP32 action weights (`source19.npz`) and
 
 ARISE builds on [RL Token](https://arxiv.org/abs/2604.23073) and [RLinf](https://github.com/RLinf/RLinf), whose implementation provides the training infrastructure and the RLT baseline used in this report.
 
-[Contributing guide](CONTRIBUTING.md) · [CI runs](https://github.com/embodied-dobot/DOBOT-ARISE/actions/workflows/ci.yml) · [Apache 2.0 license](LICENSE) · [Third-party notices](NOTICE)
+[Apache 2.0 license](LICENSE)
 
 <a id="contact"></a>
 ## Contact
