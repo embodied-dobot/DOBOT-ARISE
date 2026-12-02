@@ -9,9 +9,14 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></
 <p align="center"><sub>* Equal contribution &nbsp; · &nbsp; † Project leads &nbsp; · &nbsp; ‡ Corresponding author</sub></p>
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a>　 | 　<a href="#results">Results</a> · <a href="#method">Method</a> · <a href="#start">Quick start</a> · <a href="#release">Resources</a> · <a href="#cite">Citation</a></p>
-<p align="center"><sub>Paper &amp; project page · Coming soon &nbsp; | &nbsp; Model weights · <a href="https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05">T5 π0.5</a> · <a href="https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo">WALL-OSS</a></sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
+  <img src="https://img.shields.io/badge/Project_Page-Coming_soon-687585?style=flat-square" alt="Project page coming soon">
+</p>
 
 ARISE keeps the vision–language–action model (VLA) frozen and learns a small policy that corrects its proposed actions. The report follows two failures in RL Token training: a Critic that assigns enormous value to ineffective actions, and an Actor that loses a manipulation skill the VLA already has.
+
+On **T5 · Letter Ensemble**, ARISE reaches **78% test success in 560 online episodes**. RLInf-RLT with Critic LayerNorm reaches the same score in **1,200 episodes**.
 
 <table align="center"><tr>
 <td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="A gripper aligns a letter with its slot"></a><br><b>T5 · Letter Ensemble</b></td>
@@ -21,8 +26,6 @@ ARISE keeps the vision–language–action model (VLA) frozen and learns a small
 
 <a id="results"></a>
 ## Results
-
-On **T5 · Letter Ensemble**, the frozen VLA succeeds on 28 of 100 fixed insertion starts. ARISE reaches **78% in 560 online episodes**. RLInf-RLT with Critic LayerNorm reaches the same score in **1,200 episodes**.
 
 <p align="center"><img src="assets/t5_teaser.png" width="740" alt="T5 training and test success versus online episodes"></p>
 
@@ -51,8 +54,6 @@ The Actor sees an RL Token, the robot state and the frozen VLA’s reference act
 
 The report uses Gaussian exploration on T5 and Peg. The Build Tower example uses gSDE with `n=2` and matrix-entry standard deviation `0.1`. In this release, gSDE affects rollout exploration. Actor updates retain the configured TD3 Gaussian action noise.
 
-**Code**　[Actor, Critic and gSDE sampling][policy] · [Split-Path Clipping and Success Anchors][worker] · [Task configs](examples/)
-
 <details>
 <summary><strong>Inside the T5 failure case</strong></summary>
 
@@ -65,10 +66,13 @@ After 30,000 warm-up updates, the original Critic assigns a mean Q of 2.18 milli
 <a id="start"></a>
 ## Quick start
 
-**Inspect the three recipes on CPU.** From the root of a checkout, run the following with Git and [uv](https://docs.astral.sh/uv/) installed. This loads the pinned RLinf configuration groups and prints each task’s Actor and exploration type.
+The three task recipes live in [examples/](examples/). The pinned RLinf submodule contains the [Actor and Critic][policy] and the [TD3 training worker][worker].
+
+**Inspect the three recipes on CPU.** With Git and [uv](https://docs.astral.sh/uv/) installed, run the following to print each task’s Actor and exploration type.
 
 ```bash
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/embodied-dobot/DOBOT-ARISE.git
+cd DOBOT-ARISE
 export EMBODIED_PATH="$PWD/RLinf/examples/embodiment"
 uv run --no-project --with hydra-core==1.3.2 python - <<'PYTHON'
 from pathlib import Path

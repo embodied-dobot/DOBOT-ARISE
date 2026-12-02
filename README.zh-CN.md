@@ -9,9 +9,14 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></
 <p align="center"><sub>＊共同一作　 † 项目负责人　 ‡ 通讯作者</sub></p>
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b>　 | 　<a href="#results">结果</a> · <a href="#method">方法</a> · <a href="#start">快速开始</a> · <a href="#release">资源</a> · <a href="#cite">引用</a></p>
-<p align="center"><sub>论文与项目主页 · Coming soon &nbsp; | &nbsp; 模型权重 · <a href="https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05">T5 π0.5</a> · <a href="https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo">WALL-OSS</a></sub></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
+  <img src="https://img.shields.io/badge/Project_Page-Coming_soon-687585?style=flat-square" alt="Project page coming soon">
+</p>
 
 ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来修正 VLA 给出的动作。技术报告从 RL Token 训练中的两种失败入手：Critic 会给无效动作极高的 Q 值，Actor 也可能在预热后丢失 VLA 原本会做的动作。
+
+在 **T5 · Letter Ensemble** 上，ARISE 用 **560 条在线轨迹**达到 **78% 测试成功率**，加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到同一水平。
 
 <table align="center"><tr>
 <td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"></a><br><b>T5 · Letter Ensemble</b></td>
@@ -21,8 +26,6 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 
 <a id="results"></a>
 ## 实验结果
-
-在 **T5 · Letter Ensemble** 的 100 个固定插入起点上，冻结 VLA 成功 28 次。ARISE 用 **560 条在线轨迹**将测试成功率提升至 **78%**；加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到相同水平。
 
 <p align="center"><img src="assets/t5_teaser.png" width="740" alt="T5 训练与测试成功率随在线采样量的变化"></p>
 
@@ -51,8 +54,6 @@ Actor 接收 RL Token、机器人本体状态以及冻结 VLA 的参考动作块
 
 报告中的 T5 和 Peg 使用高斯探索。搭塔示例采用 gSDE，`n=2`，矩阵元素标准差为 `0.1`。当前发布实现中的 gSDE 用于采样，Actor 更新沿用 TD3 配置中的高斯动作噪声。
 
-**代码入口**　[Actor、Critic 与 gSDE 采样][policy] · [分路裁剪与成功锚点][worker] · [任务配置](examples/)
-
 <details>
 <summary><strong>T5 的 Critic 为何失稳？</strong></summary>
 
@@ -65,10 +66,13 @@ Actor 接收 RL Token、机器人本体状态以及冻结 VLA 的参考动作块
 <a id="start"></a>
 ## 快速开始
 
-**用 CPU 查看三套配置。** 在已安装 Git 和 [uv](https://docs.astral.sh/uv/) 的机器上，从仓库根目录运行以下命令。它会加载固定版本的 RLinf 配置，并打印各任务使用的 Actor 与探索方式。
+三套任务配置位于 [examples/](examples/)。[Actor 与 Critic][policy] 和 [TD3 训练代码][worker] 位于固定版本的 RLinf 子模块中。
+
+**用 CPU 查看三套配置。** 安装 Git 和 [uv](https://docs.astral.sh/uv/) 后，运行以下命令即可查看各任务的 Actor 类型与探索方式。
 
 ```bash
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/embodied-dobot/DOBOT-ARISE.git
+cd DOBOT-ARISE
 export EMBODIED_PATH="$PWD/RLinf/examples/embodiment"
 uv run --no-project --with hydra-core==1.3.2 python - <<'PYTHON'
 from pathlib import Path
