@@ -5,7 +5,7 @@
 
 <p align="center">Junyu Lu<sup>*</sup> · Jinwei Liu<sup>*</sup> · Shichao Weng<sup>*</sup> · Yuhua Zhou · Cheng Qian · Haojie Luo · Wantong Zhang<br>
 Zhiqiang Wang · Zixuan Feng · Rongfeng Wang · Chuan Xiao · Shuyuan Zheng<br>
-Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></p>
+Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</sup></p>
 <p align="center"><sub>* Equal contribution &nbsp; · &nbsp; † Project leads &nbsp; · &nbsp; ‡ Corresponding author</sub></p>
 
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
