@@ -56,39 +56,20 @@ updates.*
 
 ## Results
 
-### T5 · Letter Ensemble (critical phase, 100 fixed test starts)
-
-| Method | VLA | R0 (0 eps) | R35 (560 eps) | R75 (1,200 eps) | R100 (1,600 eps) | nAUC (R0–100) |
-|---|---|---|---|---|---|---|
-| RLInf-RLT | 28% | 0% | — | — | — | — |
-| + Critic LayerNorm | 28% | 29% | 52% | 78% | 82% | 63.27% |
-| + Split-Path Clipping | 28% | 26% | 56% | 79% | 81% | 63.88% |
-| + Residual Actor | 28% | 29% | 61% | 81% | 83% | 68.65% |
-| + Success Anchors (**ARISE**) | 28% | **35%** | **78%** | 80% | **86%** | **70.78%** |
-
-ARISE reaches 78% test success with only 560 online episodes — less than half
-the 1,200 episodes RLInf-RLT + Critic LayerNorm needs for a comparable rate —
-and 86% at round 100.
-
 ![Training and test success on T5](assets/t5_teaser.png)
 
-### RoboDojo Build Tower (full episode, 50 fixed test layouts)
-
-| Method | VLA | R0 | R5 | R10 | R15 | R20 |
-|---|---|---|---|---|---|---|
-| RLInf-RLT | 60% | 0% | 0% | 0% | 0% | 0% |
-| **ARISE** | 60% | 66% | 64% | 68% | **74%** | 72% |
-
-### ManiSkill Side Peg Insertion (critical phase, 100 fixed test starts)
-
-| Method | VLA | R0 (0 eps) | R30 (480 eps) | R50 (800 eps) | R100 (1,600 eps) | R120 (1,920 eps) |
-|---|---|---|---|---|---|---|
-| RLInf-RLT | 86% | 89% | 91% | 94% | 92% | 97% |
-| **ARISE** | 86% | 92% | 93% | 97% | 96% | **99%** |
-
-On RLInf-RLT's original benchmark both methods train stably; ARISE matches or
-exceeds the baseline at every checkpoint, confirming its modifications do not
-degrade tasks where the baseline already works.
+- **T5 · Letter Ensemble** (critical phase, 100 fixed test starts): ARISE
+  reaches 78% test success with only 560 online episodes — less than half the
+  1,200 episodes RLInf-RLT + Critic LayerNorm needs for a comparable rate — and
+  86% at round 100. The frozen VLA completes 28%.
+- **RoboDojo Build Tower** (full episode, 50 fixed test layouts): RLInf-RLT's
+  Actor never succeeds in 20 training rounds, while ARISE preserves the frozen
+  VLA's 60% after warm-up (66% at round 0) and raises it to 74% at round 15.
+- **ManiSkill Side Peg Insertion** (critical phase, 100 fixed test starts): on
+  RLInf-RLT's original benchmark both methods train stably; ARISE matches or
+  exceeds the baseline at every checkpoint (92% at round 0, 99% at round 120,
+  vs. the VLA's 86%), confirming its modifications do not degrade tasks where
+  the baseline already works.
 
 ## Techniques and config keys
 
