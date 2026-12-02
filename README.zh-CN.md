@@ -12,7 +12,7 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</su
 <p align="center"><a href="#news">动态</a> · <a href="#examples">示例</a> · <a href="#results">结果</a> · <a href="#method">方法</a> · <a href="#start">快速开始</a> · <a href="#release">资源</a> · <a href="#cite">引用</a> · <a href="#contact">联系</a></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
-  <img src="https://img.shields.io/badge/Project_Page-Coming_soon-687585?style=flat-square" alt="Project page coming soon">
+  <a href="https://embodied-dobot.github.io/DOBOT-ARISE/"><img src="https://img.shields.io/badge/Project_Page-ARISE-155a9a?style=flat-square" alt="ARISE 项目主页"></a>
 </p>
 
 ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来修正 VLA 给出的动作。技术报告从 RL Token 训练中的两种失败入手：Critic 会给无效动作极高的 Q 值，Actor 也可能在预热后丢失 VLA 原本会做的动作。
@@ -130,7 +130,8 @@ source RLinf/.venv/bin/activate
 
 | 资源 | 获取方式 |
 |:--|:--|
-| 技术报告（PDF / arXiv）与项目主页 | Coming soon |
+| 技术报告（PDF / arXiv） | Coming soon |
+| 项目主页 | [ARISE](https://embodied-dobot.github.io/DOBOT-ARISE/) |
 | 参考 VLA 权重 | [T5 π0.5][t5-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
 | ManiSkill Peg 示范数据 | [400 条 LeRobot 格式的成功轨迹][peg-demos] |
 | ARISE 任务配置 | [T5][t5-config] · [搭塔][tower-config] · [Peg][peg-config] |

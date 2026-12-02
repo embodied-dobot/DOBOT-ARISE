@@ -12,7 +12,7 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</su
 <p align="center"><a href="#news">News</a> · <a href="#examples">Examples</a> · <a href="#results">Results</a> · <a href="#method">Method</a> · <a href="#start">Quick start</a> · <a href="#release">Resources</a> · <a href="#cite">Citation</a> · <a href="#contact">Contact</a></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
-  <img src="https://img.shields.io/badge/Project_Page-Coming_soon-687585?style=flat-square" alt="Project page coming soon">
+  <a href="https://embodied-dobot.github.io/DOBOT-ARISE/"><img src="https://img.shields.io/badge/Project_Page-ARISE-155a9a?style=flat-square" alt="ARISE project page"></a>
 </p>
 
 ARISE keeps the vision–language–action model (VLA) frozen and learns a small policy that corrects its proposed actions. The report follows two failures in RL Token training: a Critic that assigns enormous value to ineffective actions, and an Actor that loses a manipulation skill the VLA already has.
@@ -130,7 +130,8 @@ For Peg, start with RLinf’s [Stage 1 token configuration][peg-stage1] and [Sta
 
 | Resource | Availability |
 |:--|:--|
-| Technical report (PDF / arXiv) and project page | Coming soon |
+| Technical report (PDF / arXiv) | Coming soon |
+| Project page | [ARISE](https://embodied-dobot.github.io/DOBOT-ARISE/) |
 | Reference VLA checkpoints | [T5 π0.5][t5-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
 | ManiSkill Peg demonstrations | [400 successful episodes in LeRobot format][peg-demos] |
 | ARISE task configurations | [T5][t5-config] · [Build Tower][tower-config] · [Peg][peg-config] |

@@ -1,15 +1,8 @@
 # GitHub Pages / Jekyll configuration
-title: DOBOT ARISE
-description: >-
-  Dobot Shanghai Engineering Team — VLA models, limb motion control,
-  and imitation learning for next-generation robots.
-theme: jekyll-theme-cayman
-show_downloads: false
-lang: en
+title: ARISE
+description: Understanding Failure Modes and Improving the Performance of RLT in Practice
 
 # Vendored submodules and tooling must not be processed by Liquid/Jekyll.
 # RLinf/README.zh-CN.md contains a literal "{{RLinf}" which is invalid Liquid.
 exclude:
   - RLinf
-  - node_modules
-  - vendor
