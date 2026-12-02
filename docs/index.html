@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARISE studies failure modes in RL Token training and improves precision manipulation with residual online reinforcement learning.">
+  <title>ARISE | Understanding Failure Modes and Improving the Performance of RLT in Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="Dobot Robotics, ARISE project">
+        <img src="assets/dobot-logo-horizontal.png" alt="Dobot Robotics" width="105">
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="repo" href="https://github.com/embodied-dobot/DOBOT-ARISE">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Anchored Residual Improvement from Successful Experience</p>
+          <h1>Understanding Failure Modes and Improving the Performance of RLT in Practice</h1>
+          <p class="hero-summary">ARISE studies how RL Token training can fail in precision manipulation and improves a frozen vision-language-action model by learning corrections to its actions.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/embodied-dobot/DOBOT-ARISE">View code</a>
+            <span class="button pending">Paper · Coming soon</span>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/robodojo_build_tower.png" alt="Two simulated robot arms assembling a block tower" fetchpriority="high">
+          <figcaption><strong>Build Tower</strong><span>RoboDojo</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap byline">
+        <p>Junyu Lu<sup>1,*</sup> · Jinwei Liu<sup>1,*</sup> · Shichao Weng<sup>1,*</sup> · Yuhua Zhou<sup>2</sup> · Cheng Qian<sup>1</sup> · Haojie Luo<sup>1</sup> · Wantong Zhang<sup>1</sup><br>
+        Zhiqiang Wang<sup>1</sup> · Zixuan Feng<sup>1</sup> · Rongfeng Wang<sup>1</sup> · Chuan Xiao<sup>3</sup> · Shuyuan Zheng<sup>3</sup><br>
+        Jinwei Du<sup>4,†</sup> · Tiancheng Feng<sup>1,†</sup> · Xi Li<sup>1,‡</sup></p>
+        <p class="affiliations"><sup>1</sup>Dobot Robotics · <sup>2</sup>Zhejiang University · <sup>3</sup>Osaka University · <sup>4</sup>Independent Researcher</p>
+        <p class="affiliations">* Equal contribution · † Project leads · ‡ Corresponding author</p>
+      </div>
+    </section>
+
+    <section id="results" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">T5 · Letter Ensemble</p>
+        <h2>Reaching the same test success with fewer episodes</h2>
+      </div>
+      <div class="result-grid">
+        <div class="metrics">
+          <p class="result-label">Online episodes to reach 78% test success</p>
+          <div class="metric"><strong>560</strong><span>ARISE</span></div>
+          <div class="metric baseline"><strong>1,200</strong><span>RLInf-RLT + Critic LayerNorm</span></div>
+          <p class="result-note">Both methods were evaluated from the same 100 post-handoff starts with exploration disabled. Over rounds 0–100, test nAUC was 70.78% for ARISE and 63.27% for the LayerNorm baseline.</p>
+        </div>
+        <figure class="plot">
+          <a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" alt="Training and test curves for T5 showing that ARISE reaches 78 percent test success earlier" loading="lazy"></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="section method">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>How ARISE works</h2>
+          <p>The Actor starts by following the legal VLA reference and learns residual corrections from the Critic. Successful executions provide imitation targets during training.</p>
+        </div>
+        <figure class="method-figure">
+          <a href="assets/arise_method_overview.png"><img src="assets/arise_method_overview.png" alt="Five ARISE techniques covering clipping, LayerNorm, the residual actor, success anchors, and chunk-level exploration" loading="lazy"></a>
+        </figure>
+        <details class="diagnostics">
+          <summary>Why the Critic can fail during warm-up</summary>
+          <p>On T5, the original Critic inflated Q estimates during warm-up and the policy reached 0% test success. Adding Critic LayerNorm kept Q estimates bounded in this comparison and restored warm-up test success to 29%.</p>
+          <a href="assets/critic_layernorm_diagnostics.png"><img src="assets/critic_layernorm_diagnostics.png" alt="T5 warm-up diagnostics for the original Critic, an Actor with zero Q weight, and a Critic with LayerNorm" loading="lazy"></a>
+        </details>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section wrap">
+      <div class="section-heading">
+        <h2>Three manipulation benchmarks</h2>
+        <p>Each result is a closed-loop test with exploration disabled.</p>
+      </div>
+      <div class="benchmark-grid">
+        <article>
+          <img src="assets/t5_letter_ensemble.png" alt="Wrist-camera view of a gripper aligning an orange letter with its slot" loading="lazy">
+          <div class="card-body">
+            <h3>T5 · Letter Ensemble</h3>
+            <p>Post-handoff insertion · 100 fixed starts</p>
+            <div class="card-score"><strong>86%</strong><span>ARISE at round 100<br>Frozen VLA 28%</span></div>
+            <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/t5_letter_ensemble.yaml">Task configuration</a>
+          </div>
+        </article>
+        <article>
+          <img src="assets/robodojo_build_tower.png" alt="Two robot arms above a tabletop with blocks for tower building" loading="lazy">
+          <div class="card-body">
+            <h3>RoboDojo Build Tower</h3>
+            <p>Full bimanual episode · 50 layouts</p>
+            <div class="card-score"><strong>72%</strong><span>ARISE at round 20<br>Frozen VLA 60%</span></div>
+            <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml">Task configuration</a>
+          </div>
+        </article>
+        <article>
+          <img src="assets/peg_insertion.png" alt="Robot gripper guiding a peg toward a side-facing hole" loading="lazy">
+          <div class="card-body">
+            <h3>ManiSkill Side Peg Insertion</h3>
+            <p>Post-handoff insertion · 100 fixed starts</p>
+            <div class="card-score"><strong>99%</strong><span>ARISE at round 120<br>Frozen VLA 86%</span></div>
+            <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/peg_insertion_side.yaml">Task configuration</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="citation" class="section citation">
+      <div class="wrap">
+        <div class="citation-head">
+          <h2>Citation</h2>
+          <button id="copy" type="button" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@misc{lu2026arise,
+  title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  year   = {2026},
+  note   = {Technical report},
+}</code></pre>
+        <p>Research contact · <a href="mailto:jun_yu_lu@163.com">Junyu Lu</a> · <a href="mailto:lixi@dobot-robots.com">Xi Li</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Dobot Robotics</span>
+    <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/LICENSE">Apache 2.0</a>
+  </footer>
+  <script>
+    const copy = document.getElementById('copy');
+    if (navigator.clipboard && window.isSecureContext) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+          copy.textContent = 'Copied';
+        } catch {
+          copy.textContent = 'Select BibTeX to copy';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
