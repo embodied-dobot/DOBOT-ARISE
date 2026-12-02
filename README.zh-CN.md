@@ -5,7 +5,7 @@
 
 <p align="center">Junyu Lu<sup>*</sup> · Jinwei Liu<sup>*</sup> · Shichao Weng<sup>*</sup> · Yuhua Zhou · Cheng Qian · Haojie Luo · Wantong Zhang<br>
 Zhiqiang Wang · Zixuan Feng · Rongfeng Wang · Chuan Xiao · Shuyuan Zheng<br>
-Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></p>
+Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</sup></p>
 <p align="center"><sub>＊共同一作　 † 项目负责人　 ‡ 通讯作者</sub></p>
 
 <p align="center"><a href="README.md">English</a> · <b>简体中文</b></p>
@@ -143,7 +143,7 @@ source RLinf/.venv/bin/activate
 ```bibtex
 @misc{lu2026arise,
   title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
-  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Guanwu},
   year   = {2026},
   note   = {Technical report},
 }
@@ -158,7 +158,7 @@ ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https:/
 <a id="contact"></a>
 ## 联系我们
 
-- **论文与研究交流** · 第一作者 Junyu Lu，[jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · 通讯作者 Xi Li，[lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
+- **论文与研究交流** · 第一作者 Junyu Lu，[jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · 通讯作者 Guanwu Li，[lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
 - **项目咨询** · Dobot 上海工程团队，[embodied@dobot-robots.com](mailto:embodied@dobot-robots.com)
 - **问题反馈与功能建议** · [GitHub Issues](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose)
 

@@ -143,7 +143,7 @@ The [T5 model card][t5-model] lists the FP32 action weights (`source19.npz`) and
 ```bibtex
 @misc{lu2026arise,
   title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
-  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Xi},
+  author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Guanwu},
   year   = {2026},
   note   = {Technical report},
 }
@@ -158,7 +158,7 @@ ARISE builds on [RL Token](https://arxiv.org/abs/2604.23073) and [RLinf](https:/
 <a id="contact"></a>
 ## Contact
 
-- **Research questions** · Junyu Lu (first author), [jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · Xi Li (corresponding author), [lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
+- **Research questions** · Junyu Lu (first author), [jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · Guanwu Li (corresponding author), [lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
 - **Project inquiries** · Dobot Shanghai Engineering Team, [embodied@dobot-robots.com](mailto:embodied@dobot-robots.com)
 - **Bugs and feature requests** · [GitHub Issues](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose)
 
