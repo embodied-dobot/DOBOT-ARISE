@@ -5,6 +5,7 @@
   const readout = document.getElementById('curve-readout');
   const note = document.getElementById('curve-note');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealDurationMs = 3200;
   const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format;
   let svg, panels, layers, markers, training, test, lastEpisode, selected;
   let animation = 0, progress = 1;
@@ -39,7 +40,7 @@
     }
     const started = performance.now();
     function animate(now) {
-      reveal(Math.min(1, (now - started) / 2100));
+      reveal(Math.min(1, (now - started) / revealDurationMs));
       if (progress < 1) animation = requestAnimationFrame(animate);
     }
     animate(started);
