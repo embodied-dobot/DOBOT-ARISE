@@ -18,14 +18,20 @@ ARISE/
 
 ## Techniques and config keys
 
-All techniques are optional and default to stock RLInf-RLT behavior.
+The default configuration is the full ARISE recipe: the first four techniques
+below are enabled, and rollout exploration uses ordinary Gaussian noise, with
+chunk-level gSDE enabled per task where it helps (Build Tower). Every technique
+remains a config switch---set the key back to its stock RLInf-RLT value
+(`false`, `direct`, `gaussian`) to recover the baseline behavior. Code-level
+defaults inside the RLinf submodule still follow stock RLInf-RLT; the ARISE
+defaults below come from this repository's configs.
 
-| Technique | Config key | Default | Notes |
+| Technique | Config key | ARISE default | Notes |
 |---|---|---|---|
-| Split-Path Clipping | `algorithm.split_path_clipping` | `false` | Q evaluates `clip(u)`; BC fits pre-clip `u` against `clip(anchor)`; reference inputs clipped before conditioning. |
-| Critic LayerNorm | `actor.model.critic_layernorm` | `false` | LN between hidden Linear and ReLU in both Q heads. New LN parameters require a fresh joint warm-up. |
-| Residual Actor | `actor.model.actor_type: residual` | `direct` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`, zero-init output layer; reference dropout is ignored. `actor.model.residual_scale` (scalar or per-coordinate). |
-| Success Anchors | `algorithm.success_anchor` | `false` | Anchors BC to recorded executed actions on the executed prefix of successful episodes, VLA reference otherwise. |
+| Split-Path Clipping | `algorithm.split_path_clipping` | `true` | Q evaluates `clip(u)`; BC fits pre-clip `u` against `clip(anchor)`; reference inputs clipped before conditioning. |
+| Critic LayerNorm | `actor.model.critic_layernorm` | `true` | LN between hidden Linear and ReLU in both Q heads. New LN parameters require a fresh joint warm-up. |
+| Residual Actor | `actor.model.actor_type: residual` | `residual` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`, zero-init output layer; reference dropout is ignored. `actor.model.residual_scale` (scalar or per-coordinate). |
+| Success Anchors | `algorithm.success_anchor` | `true` | Anchors BC to recorded executed actions on the executed prefix of successful episodes, VLA reference otherwise. |
 | Chunk-level gSDE | `actor.model.exploration_type: gsde` | `gaussian` | Rollout-only exploration noise `W·phi`; matrix resampled every `actor.model.gsde_share_chunks` chunks; `actor.model.gsde_matrix_sigma` is the matrix entry std. Actor updates keep ordinary Gaussian noise; evaluation is noise-free. |
 
 The recipe code paths are `RLTTD3FSDPPolicy` (`algorithm.loss_type: rlt_td3`)

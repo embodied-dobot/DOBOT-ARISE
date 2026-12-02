@@ -15,14 +15,14 @@ ARISE/
 
 ## 技术与配置键
 
-所有技术均为可选，默认保持 RLInf-RLT 原生行为。
+默认配置即完整 ARISE 配方：下表前四项技术默认开启，rollout 探索默认使用普通高斯噪声，Chunk 级 gSDE 按任务开启（如搭塔）。每项技术仍是配置开关——把对应键设回 RLInf-RLT 原生取值（`false`、`direct`、`gaussian`）即可逐项回到基线行为。RLinf 子模块代码内的默认值仍保持 RLInf-RLT 原生行为；下表的 ARISE 默认值由本仓库的配置给出。
 
-| 技术 | 配置键 | 默认值 | 说明 |
+| 技术 | 配置键 | ARISE 默认 | 说明 |
 |---|---|---|---|
-| 分路裁剪（Split-Path Clipping） | `algorithm.split_path_clipping` | `false` | Q 项评估 `clip(u)`；BC 项用裁剪前的 `u` 拟合 `clip(anchor)`；参考输入在 conditioning 前先裁剪。 |
-| Critic LayerNorm | `actor.model.critic_layernorm` | `false` | 两个 Q 头的隐藏 Linear 与 ReLU 之间插入 LN。新增 LN 参数需要全新的联合预热。 |
-| 残差 Actor（Residual Actor） | `actor.model.actor_type: residual` | `direct` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`，输出层零初始化；reference dropout 被忽略。`actor.model.residual_scale`（标量或逐坐标）。 |
-| 成功锚点（Success Anchors） | `algorithm.success_anchor` | `false` | 成功 episode 的执行前缀锚定到记录的执行动作，其余锚定到 VLA 参考。 |
+| 分路裁剪（Split-Path Clipping） | `algorithm.split_path_clipping` | `true` | Q 项评估 `clip(u)`；BC 项用裁剪前的 `u` 拟合 `clip(anchor)`；参考输入在 conditioning 前先裁剪。 |
+| Critic LayerNorm | `actor.model.critic_layernorm` | `true` | 两个 Q 头的隐藏 Linear 与 ReLU 之间插入 LN。新增 LN 参数需要全新的联合预热。 |
+| 残差 Actor（Residual Actor） | `actor.model.actor_type: residual` | `residual` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`，输出层零初始化；reference dropout 被忽略。`actor.model.residual_scale`（标量或逐坐标）。 |
+| 成功锚点（Success Anchors） | `algorithm.success_anchor` | `true` | 成功 episode 的执行前缀锚定到记录的执行动作，其余锚定到 VLA 参考。 |
 | Chunk 级 gSDE | `actor.model.exploration_type: gsde` | `gaussian` | 仅 rollout 使用的探索噪声 `W·phi`；矩阵每 `actor.model.gsde_share_chunks` 个 chunk 重采；`actor.model.gsde_matrix_sigma` 为矩阵元素标准差。Actor 更新保持普通高斯噪声；评估无噪声。 |
 
 方案执行路径为 `RLTTD3FSDPPolicy`（`algorithm.loss_type: rlt_td3`）+
