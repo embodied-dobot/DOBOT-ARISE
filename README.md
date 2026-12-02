@@ -1,16 +1,42 @@
+<div align="center">
+
 # ARISE
 
+**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience
+
 English | [中文](README.zh-CN.md)
+
+📄 Paper (arXiv, coming soon) &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 [![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
 
-**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience — a training
-recipe that makes RL Token (RLT) training stable and effective in practice,
-integrated as config-selectable techniques on top of [RLinf](https://github.com/RLinf/RLinf)
-'s public RLT implementation (RLInf-RLT).
+</div>
 
-This repository is the code companion of the ARISE technical report. It contains:
+A training recipe that makes RL Token (RLT) training stable and effective in
+practice, integrated as config-selectable techniques on top of
+[RLinf](https://github.com/RLinf/RLinf)'s public RLT implementation
+(RLInf-RLT). This repository is the code companion of the ARISE technical
+report.
+
+<div align="center">
+<img src="assets/arise_method_overview.png" width="95%">
+<p><em>The five techniques in ARISE: Split-Path Clipping, Critic LayerNorm, Residual Actor, Success Anchors, and Chunk-Level gSDE.</em></p>
+</div>
+
+## Contents
+
+- [Why ARISE?](#why-arise)
+- [Results](#results)
+- [Techniques and config keys](#techniques-and-config-keys)
+- [Notes and caveats](#notes-and-caveats)
+- [Data and reference VLA](#data-and-reference-vla)
+- [Environment setup](#environment-setup)
+- [Quick start](#quick-start)
+- [Citation](#citation)
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 ARISE/
@@ -20,7 +46,7 @@ ARISE/
 └── assets/           # Figures from the technical report
 ```
 
-![The five techniques in ARISE](assets/arise_method_overview.png)
+</details>
 
 ## Why ARISE?
 
@@ -46,17 +72,17 @@ modes in controlled experiments:
   completes 60% of the test layouts. The Residual Actor keeps that capability
   through a skip connection and learns only bounded corrections.
 
-![Critic hacking diagnostics on T5](assets/critic_layernorm_diagnostics.png)
-
-*Left: Critic dynamics during warm-up. RLInf-RLT's mean Q and TD error explode
-(dashed); disabling the Q term (dash-dotted, w_Q=0) keeps the same Critic
-stable, ruling out standalone TD divergence; Critic LayerNorm (solid) prevents
-the inflation. Right: post-warm-up test success and Actor diagnostics at 30k
-updates.*
+<div align="center">
+<img src="assets/critic_layernorm_diagnostics.png" width="95%">
+<p><em>Left: Critic dynamics during warm-up. RLInf-RLT's mean Q and TD error explode (dashed); disabling the Q term (dash-dotted, w_Q=0) keeps the same Critic stable, ruling out standalone TD divergence; Critic LayerNorm (solid) prevents the inflation. Right: post-warm-up test success and Actor diagnostics at 30k updates.</em></p>
+</div>
 
 ## Results
 
-![Training and test success on T5](assets/t5_teaser.png)
+<div align="center">
+<img src="assets/t5_teaser.png" width="75%">
+<p><em>T5 · Letter Ensemble: ARISE vs. RLInf-RLT + Critic LayerNorm. Stock RLInf-RLT stays at 0% after warm-up due to Critic hacking, so the LayerNorm-stabilized variant is shown.</em></p>
+</div>
 
 - **T5 · Letter Ensemble** (critical phase, 100 fixed test starts): ARISE
   reaches 78% test success with only 560 online episodes — less than half the

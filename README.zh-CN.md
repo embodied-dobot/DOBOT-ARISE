@@ -1,13 +1,38 @@
+<div align="center">
+
 # ARISE
 
+**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience（基于成功经验的锚定残差改进）
+
 [English](README.md) | 中文
+
+📄 论文（arXiv，即将上线） &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
 [![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
 
-**A**nchored **R**esidual **I**mprovement from **S**uccessful **E**xperience（基于成功经验的锚定残差改进）——一套让 RL Token（RLT）在实践中稳定、有效训练的训练方案，以可选配置的形式集成在 [RLinf](https://github.com/RLinf/RLinf) 的公开 RLT 实现（RLInf-RLT）之上。
+</div>
 
-本仓库是 ARISE 技术报告的代码配套，包含：
+一套让 RL Token（RLT）在实践中稳定、有效训练的训练方案，以可选配置的形式集成在 [RLinf](https://github.com/RLinf/RLinf) 的公开 RLT 实现（RLInf-RLT）之上。本仓库是 ARISE 技术报告的代码配套。
+
+<div align="center">
+<img src="assets/arise_method_overview.png" width="95%">
+<p><em>ARISE 的五项技术：分路裁剪、Critic LayerNorm、残差 Actor、成功锚点、Chunk 级 gSDE。</em></p>
+</div>
+
+## 目录
+
+- [为什么需要 ARISE？](#为什么需要-arise)
+- [实验结果](#实验结果)
+- [技术与配置键](#技术与配置键)
+- [注意事项](#注意事项)
+- [数据与参考 VLA](#数据与参考-vla)
+- [环境搭建](#环境搭建)
+- [快速开始](#快速开始)
+- [引用](#引用)
+
+<details>
+<summary><b>仓库结构</b></summary>
 
 ```
 ARISE/
@@ -17,7 +42,7 @@ ARISE/
 └── assets/           # 技术报告中的图
 ```
 
-![ARISE 的五项技术](assets/arise_method_overview.png)
+</details>
 
 ## 为什么需要 ARISE？
 
@@ -26,13 +51,17 @@ RLT 保持 VLA 冻结，在其特征的紧凑 token 读出上学习一个小型 
 - **Critic Hacking**。Actor 在 Critic 从未被监督的动作区域抬高 Q 值，TD 自举进一步放大膨胀的估计。在 T5 · Letter Ensemble 的预热中，固定 batch 上的 mean Q 一路升到 2.18×10⁶（回合回报上界为 1），动作梯度模长达到约 1.24×10⁵，Q 项以近五个数量级的优势压过 BC 项——预热后测试成功率掉到 0%。关掉 Actor 目标中的 Q 项后，同一个 Critic 全程稳定，锁定了成因。Critic LayerNorm 让 mean Q 在全部 30,000 次预热更新中保持在 1 以下，并恢复 Q/BC 两项的量级平衡（0.081 vs. 0.076）。
 - **能力继承失败**。让轻量级 MLP 从紧凑特征重建完整的动作 chunk，等于逼它重新学会 VLA 已经会的东西。在 RoboDojo Build Tower（1,050 步回合）上，Direct Actor 的右夹爪从未闭合，20 个匹配 layout 全部超时，20 轮训练中从未成功——而冻结 VLA 本身能完成 60% 的测试 layout。残差 Actor 通过跳连接保留这份能力，只学有界的修正量。
 
-![T5 上的 Critic Hacking 诊断](assets/critic_layernorm_diagnostics.png)
-
-*左：预热期 Critic 动态。RLInf-RLT 的 mean Q 与 TD 误差爆炸（虚线）；关闭 Q 项（点划线，w_Q=0）后同一 Critic 稳定，排除单纯 TD 自举发散；Critic LayerNorm（实线）阻止膨胀。右：预热后测试成功率与 30k 更新处的 Actor 诊断。*
+<div align="center">
+<img src="assets/critic_layernorm_diagnostics.png" width="95%">
+<p><em>左：预热期 Critic 动态。RLInf-RLT 的 mean Q 与 TD 误差爆炸（虚线）；关闭 Q 项（点划线，w_Q=0）后同一 Critic 稳定，排除单纯 TD 自举发散；Critic LayerNorm（实线）阻止膨胀。右：预热后测试成功率与 30k 更新处的 Actor 诊断。</em></p>
+</div>
 
 ## 实验结果
 
-![T5 上的训练与测试成功率](assets/t5_teaser.png)
+<div align="center">
+<img src="assets/t5_teaser.png" width="75%">
+<p><em>T5 · Letter Ensemble：ARISE vs. RLInf-RLT + Critic LayerNorm。stock RLInf-RLT 因 Critic Hacking 预热后成功率恒为 0%，故展示 LayerNorm 稳定后的版本。</em></p>
+</div>
 
 - **T5 · Letter Ensemble**（关键阶段，100 个固定测试起点）：ARISE 只用 560 条在线 episode 就达到 78% 的测试成功率——不到 RLInf-RLT + Critic LayerNorm 达到可比水平所需 1,200 条的一半——并在第 100 轮达到 86%。冻结 VLA 为 28%。
 - **RoboDojo Build Tower**（完整回合，50 个固定测试 layout）：RLInf-RLT 的 Actor 在 20 轮训练中从未成功；ARISE 在预热后保住了冻结 VLA 的 60%（第 0 轮 66%），并在第 15 轮提升到 74%。
