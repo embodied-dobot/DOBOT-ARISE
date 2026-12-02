@@ -1,149 +1,148 @@
-<div align="center">
+<p align="center"><img src="assets/dobot-logo-horizontal.png" width="156" alt="Dobot Robotics"></p>
 
-# Anchored Residual Improvement from Successful Experience（ARISE，基于成功经验的锚定残差改进）
+<h1 align="center">Anchored Residual Improvement from Successful Experience</h1>
+<p align="center"><strong>Understanding Failure Modes and Improving the Performance of RLT in Practice</strong></p>
 
-[English](README.md) | 中文
+<p align="center">Junyu Lu<sup>*</sup> · Jinwei Liu<sup>*</sup> · Shichao Weng<sup>*</sup> · Yuhua Zhou · Cheng Qian · Haojie Luo · Wantong Zhang<br>
+Zhiqiang Wang · Zixuan Feng · Rongfeng Wang · Chuan Xiao · Shuyuan Zheng<br>
+Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Xi Li<sup>‡</sup></p>
+<p align="center"><sub>＊共同一作　 † 项目负责人　 ‡ 通讯作者</sub></p>
 
-📄 论文（arXiv，coming soon） &nbsp;|&nbsp; 🌐 项目主页（coming soon） &nbsp;|&nbsp; [🤗 T5 VLA (π0.5)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05) &nbsp;|&nbsp; [🤗 WALL-OSS-1.0-lite](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo) &nbsp;|&nbsp; [RLinf](https://github.com/RLinf/RLinf)
+<p align="center"><a href="README.md">English</a> · <b>简体中文</b>　 | 　<a href="#results">结果</a> · <a href="#method">方法</a> · <a href="#start">快速开始</a> · <a href="#release">资源</a> · <a href="#cite">引用</a></p>
+<p align="center"><sub>论文与项目主页 · Coming soon &nbsp; | &nbsp; 模型权重 · <a href="https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05">T5 π0.5</a> · <a href="https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo">WALL-OSS</a></sub></p>
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
-[![HF T5 VLA](https://img.shields.io/badge/%F0%9F%A4%97%20HF-T5%20VLA%20(%CF%800.5)-blue)](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
+ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来修正 VLA 给出的动作。技术报告从 RL Token 训练中的两种失败入手：Critic 会给无效动作极高的 Q 值，Actor 也可能在预热后丢失 VLA 原本会做的动作。
 
-</div>
+<table align="center"><tr>
+<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"></a><br><b>T5 · Letter Ensemble</b></td>
+<td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="双臂协作完成搭塔"></a><br><b>Build Tower</b></td>
+<td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="机械臂将插销对准侧孔"></a><br><b>Side Peg Insertion</b></td>
+</tr></table>
 
-一套让 RL Token（RLT）在实践中稳定、有效训练的训练方案，以可选配置的形式集成在 [RLinf](https://github.com/RLinf/RLinf) 的公开 RLT 实现（RLInf-RLT）之上。本仓库是 ARISE 技术报告的代码配套。
+<a id="results"></a>
+## 实验结果
 
-<div align="center">
-<img src="assets/arise_method_overview.png" width="95%">
-<p><em>ARISE 的五项技术：分路裁剪、Critic LayerNorm、残差 Actor、成功锚点、Chunk 级 gSDE。</em></p>
-</div>
+在 **T5 · Letter Ensemble** 的 100 个固定插入起点上，冻结 VLA 成功 28 次。ARISE 用 **560 条在线轨迹**将测试成功率提升至 **78%**；加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到相同水平。
 
-## 目录
+<p align="center"><img src="assets/t5_teaser.png" width="740" alt="T5 训练与测试成功率随在线采样量的变化"></p>
 
-- [为什么需要 ARISE？](#为什么需要-arise)
-- [实验结果](#实验结果)
-- [技术与配置键](#技术与配置键)
-- [注意事项](#注意事项)
-- [数据与参考 VLA](#数据与参考-vla)
-- [环境搭建](#环境搭建)
-- [快速开始](#快速开始)
-- [引用](#引用)
+| 任务 | 策略接管范围 | 冻结 VLA | ARISE 预热后 | ARISE 在线训练后 |
+|:--|:--|--:|--:|:--|
+| [T5 · Letter Ensemble][t5-config] | 交接后的字母插入阶段 · 100 个起点 | 28% | 35% | 第 100 轮 **86%** |
+| [RoboDojo 搭塔][tower-config] | 双臂搭塔全程 · 50 个布局 | 60% | 66% | 第 15 轮 **74%**，第 20 轮 72% |
+| [ManiSkill 侧向插销][peg-config] | 交接后的插入阶段 · 100 个起点 | 86% | 92% | 第 120 轮 **99%** |
+
+表中均为关闭探索噪声后的闭环测试成功率。同一任务的各轮测评使用相同起点。T5 第 0–100 轮测试成功率曲线的归一化面积（nAUC）为 **70.78%**，RLInf-RLT + Critic LayerNorm 为 **63.27%**。
+
+<a id="method"></a>
+## 方法
+
+Actor 接收 RL Token、机器人本体状态以及冻结 VLA 的参考动作块。残差输出层采用零初始化，初始策略因此能直接执行合法的 VLA 动作，再利用 Critic 的梯度学习修正量。
+
+<p align="center"><img src="assets/arise_method_overview.png" width="900" alt="ARISE 五项技术示意图"></p>
+
+| 技术 | 具体做法 | 配置项 |
+|:--|:--|:--|
+| 分路裁剪 | Critic 评估裁剪后的动作。模仿损失用裁剪前的 Actor 输出拟合合法锚点，动作越界时仍有梯度将其拉回。 | `algorithm.split_path_clipping` 和 `actor.model.split_path_clipping` |
+| Critic LayerNorm | 在 Critic 每个隐藏层的 ReLU 前做 LayerNorm，稳定预热时的 Q 估计。 | `actor.model.critic_layernorm` |
+| 残差 Actor | 在 VLA 参考动作上叠加有界修正量。 | `actor.model.actor_type: residual` 和同层的 `residual_scale` |
+| 成功锚点 | 成功轨迹里已执行的步以实际动作为模仿目标，其余步使用当时保存的 VLA 参考动作。 | `algorithm.success_anchor` |
+| Chunk 级 gSDE | 将 Actor 最后一个隐藏层的特征乘以噪声矩阵，一次生成整个动作块的扰动。每个环境每隔 *n* 个动作块重采矩阵。 | `actor.model.exploration_type: gsde` 和同层的 `gsde_share_chunks` |
+
+报告中的 T5 和 Peg 使用高斯探索。搭塔示例采用 gSDE，`n=2`，矩阵元素标准差为 `0.1`。当前发布实现中的 gSDE 用于采样，Actor 更新沿用 TD3 配置中的高斯动作噪声。
+
+**代码入口**　[Actor、Critic 与 gSDE 采样][policy] · [分路裁剪与成功锚点][worker] · [任务配置](examples/)
 
 <details>
-<summary><b>仓库结构</b></summary>
+<summary><strong>T5 的 Critic 为何失稳？</strong></summary>
 
-```
-ARISE/
-├── RLinf/            # RLinf 子模块（RLT worker/model 代码 + ARISE 技术）
-├── examples/         # 任务配置：peg_insertion_side、t5_letter_ensemble、
-│                     # robodojo_build_tower
-└── assets/           # 技术报告中的图
-```
+预热 30,000 次后，原版 Critic 在固定样本上的平均 Q 达到 218 万，而单条轨迹的回报上界为 1。将 Actor 的 Q 项权重置零后，同一个无 LayerNorm 的 Critic 保持稳定。加上 Critic LayerNorm 后，Actor 可以继续优化 Q，预热后的测试成功率由 0% 恢复到 29%。
+
+<p align="center"><img src="assets/critic_layernorm_diagnostics.png" width="850" alt="三种 T5 预热设置的 Critic 动态与闭环测试"></p>
 
 </details>
 
-## 为什么需要 ARISE？
-
-RLT 保持 VLA 冻结，在其特征的紧凑 token 读出上学习一个小型 actor–critic；但我们在新任务上的实验发现，stock RLInf-RLT 配方可能完全学不动。技术报告在对照实验中分析了两类失效模式：
-
-- **Critic Hacking**。Actor 在 Critic 从未被监督的动作区域抬高 Q 值，TD 自举进一步放大膨胀的估计。在 T5 · Letter Ensemble 的预热中，固定 batch 上的 mean Q 一路升到 2.18×10⁶（回合回报上界为 1），动作梯度模长达到约 1.24×10⁵，Q 项以近五个数量级的优势压过 BC 项——预热后测试成功率掉到 0%。关掉 Actor 目标中的 Q 项后，同一个 Critic 全程稳定，锁定了成因。Critic LayerNorm 让 mean Q 在全部 30,000 次预热更新中保持在 1 以下，并恢复 Q/BC 两项的量级平衡（0.081 vs. 0.076）。
-- **能力继承失败**。让轻量级 MLP 从紧凑特征重建完整的动作 chunk，等于逼它重新学会 VLA 已经会的东西。在 RoboDojo Build Tower（1,050 步回合）上，Direct Actor 的右夹爪从未闭合，20 个匹配 layout 全部超时，20 轮训练中从未成功——而冻结 VLA 本身能完成 60% 的测试 layout。残差 Actor 通过跳连接保留这份能力，只学有界的修正量。
-
-<div align="center">
-<img src="assets/critic_layernorm_diagnostics.png" width="95%">
-<p><em>左：预热期 Critic 动态。RLInf-RLT 的 mean Q 与 TD 误差爆炸（虚线）；关闭 Q 项（点划线，w_Q=0）后同一 Critic 稳定，排除单纯 TD 自举发散；Critic LayerNorm（实线）阻止膨胀。右：预热后测试成功率与 30k 更新处的 Actor 诊断。</em></p>
-</div>
-
-## 实验结果
-
-<div align="center">
-<img src="assets/t5_teaser.png" width="75%">
-<p><em>T5 · Letter Ensemble：ARISE vs. RLInf-RLT + Critic LayerNorm。stock RLInf-RLT 因 Critic Hacking 预热后成功率恒为 0%，故展示 LayerNorm 稳定后的版本。</em></p>
-</div>
-
-- **T5 · Letter Ensemble**（关键阶段，100 个固定测试起点）：ARISE 只用 560 条在线 episode 就达到 78% 的测试成功率——不到 RLInf-RLT + Critic LayerNorm 达到可比水平所需 1,200 条的一半——并在第 100 轮达到 86%。冻结 VLA 为 28%。
-- **RoboDojo Build Tower**（完整回合，50 个固定测试 layout）：RLInf-RLT 的 Actor 在 20 轮训练中从未成功；ARISE 在预热后保住了冻结 VLA 的 60%（第 0 轮 66%），并在第 15 轮提升到 74%。
-- **ManiSkill Side Peg Insertion**（关键阶段，100 个固定测试起点）：在 RLInf-RLT 的原始基准上两种方法都训练稳定；ARISE 在每个 checkpoint 持平或超过基线（第 0 轮 92%、第 120 轮 99%，VLA 为 86%），确认这些改动不会拖累基线本来就擅长的任务。
-
-## 技术与配置键
-
-默认配置即完整 ARISE 配方：下表前四项技术默认开启，rollout 探索默认使用普通高斯噪声，Chunk 级 gSDE 按任务开启（如搭塔）。每项技术仍是配置开关——把对应键设回 RLInf-RLT 原生取值（`false`、`direct`、`gaussian`）即可逐项回到基线行为。RLinf 子模块代码内的默认值仍保持 RLInf-RLT 原生行为；下表的 ARISE 默认值由本仓库的配置给出。
-
-| 技术 | 配置键 | ARISE 默认 | 说明 |
-|---|---|---|---|
-| 分路裁剪（Split-Path Clipping） | `algorithm.split_path_clipping` | `true` | Q 项评估 `clip(u)`；BC 项用裁剪前的 `u` 拟合 `clip(anchor)`；参考输入在 conditioning 前先裁剪。 |
-| Critic LayerNorm | `actor.model.critic_layernorm` | `true` | 两个 Q 头的隐藏 Linear 与 ReLU 之间插入 LN。新增 LN 参数需要全新的联合预热。 |
-| 残差 Actor（Residual Actor） | `actor.model.actor_type: residual` | `residual` | `mu = clip(a_tilde) + scale*tanh(f(x, clip(a_tilde)))`，输出层零初始化；reference dropout 被忽略。`actor.model.residual_scale`（标量或逐坐标）。 |
-| 成功锚点（Success Anchors） | `algorithm.success_anchor` | `true` | 成功 episode 的执行前缀锚定到记录的执行动作，其余锚定到 VLA 参考。 |
-| Chunk 级 gSDE | `actor.model.exploration_type: gsde` | `gaussian` | 仅 rollout 使用的探索噪声 `W·phi`；矩阵每 `actor.model.gsde_share_chunks` 个 chunk 重采；`actor.model.gsde_matrix_sigma` 为矩阵元素标准差。Actor 更新保持普通高斯噪声；评估无噪声。 |
-
-方案执行路径为 `RLTTD3FSDPPolicy`（`algorithm.loss_type: rlt_td3`）+
-`RLTTD3MLPPolicy`（`actor.model.model_type: rlt_td3_mlp_policy`），以及共享的
-`RLTACLossMixin` Critic 损失。
-
-## 注意事项
-
-- **成功锚点的数据要求**：replay 行需要 `success_flags` 字段，默认在接入时由奖励推导（假设单位成功回报 `sum == 1.0`）。绕过接入钩子的自定义内存 replay 构建器必须自行提供该字段。同时要求 `reference_dropout_prob == 0.0`（完整参考）和 batch 中有 `dones`；两项缺失都会明确报错。
-- **锚点逐步语义**：提前终止的 episode 只对执行前缀锚定到记录动作；未执行的尾部步保持 VLA 参考。
-- **Env slot 标识**：gSDE 的按 slot 流以 batch slot 索引作为 env 标识，假设向量化 env 布局稳定。gSDE 流式状态尚未接入 checkpoint。
-- **示例**：`peg_insertion_side.yaml` 组合自公开的 `env/maniskill_rlt` env 配置；`t5_letter_ensemble.yaml` 与 `robodojo_build_tower.yaml` 的 algorithm/model 段完整，env 段标记为 TODO（任务 env 实现不在 upstream RLinf 中）。Peg 配置刻意未包含 stock 的 `rlt_policy_switch` 专家接管段（改用 VLA 交接 + 自主 rollout + 成功锚点）。
-- **动作范围**遵循 stock RLinf 惯例：归一化动作 `[-1, 1]`。
-
-## 数据与参考 VLA
-
-- **ManiSkill Side Peg Insertion**（可完整复现）：参考 VLA 为基于 π0.5、在公开数据集
-  [`RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ`](https://huggingface.co/datasets/RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ)
-  上以 5:1 的前/后交接轨迹比例 BC 训练 5,000 步的模型。预热初始 replay 由该数据集上的冻结 VLA rollout 加 400 条官方演示构成。
-- **T5 · Letter Ensemble**：参考 VLA 为 π0.5 微调 checkpoint，托管于 Hugging Face
-  [`Julian2002/ARISE-T5-VLA-PI05`](https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05)
-  （合格交接率 86.5%，173/200，在完整 200 场景开发集上重测）。任务 env 不在 upstream RLinf 中，需用户自备（见 `examples/t5_letter_ensemble.yaml` 的 TODO 段）。
-- **RoboDojo Build Tower**：参考 VLA 为公开模型 WALL-OSS-1.0-lite，托管于 Hugging Face
-  [`x-square-robot/wall-oss-1.0-lite-robodojo`](https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo)
-  （X Square Robot 的 RoboDojo checkpoint）。env 实现同样需用户自备（见
-  `examples/robodojo_build_tower.yaml`）。
-
-预热初始 replay 需要标准的 RLT transition 字段；开启 `success_anchor` 时，行还需要 `success_flags`（默认由奖励推导，或由你的数据构建器提供）。
-
-## 环境搭建
-
-- Python ≥ 3.10（推荐 3.11），训练需要 NVIDIA GPU。
-- 安装 RLinf 环境（依赖、ManiSkill、仿真后端）：
-
-  ```bash
-  cd RLinf
-  bash requirements/install.sh embodied --env maniskill
-  ```
-
-- 配置为 Hydra YAML，经 embodied searchpath 解析。使用默认 searchpath 时，把
-  `EMBODIED_PATH` 指向 RLinf 的 embodied 示例目录：
-
-  ```bash
-  export EMBODIED_PATH=/path/to/ARISE/RLinf/examples/embodiment
-  python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/ARISE/examples/peg_insertion_side.yaml
-  ```
-
-- 复现基座版本：RLinf 子模块钉在 upstream `c663d6f3`（2026-11-29）+ ARISE 技术提交。
-
+<a id="start"></a>
 ## 快速开始
 
+**用 CPU 查看三套配置。** 在已安装 Git 和 [uv](https://docs.astral.sh/uv/) 的机器上，从仓库根目录运行以下命令。它会加载固定版本的 RLinf 配置，并打印各任务使用的 Actor 与探索方式。
+
 ```bash
-cd RLinf && bash requirements/install.sh embodied --env maniskill
-export EMBODIED_PATH=/path/to/ARISE/RLinf/examples/embodiment
-python RLinf/examples/embodiment/train_embodied_agent.py --config-name /path/to/ARISE/examples/peg_insertion_side.yaml
+git submodule update --init --recursive
+export EMBODIED_PATH="$PWD/RLinf/examples/embodiment"
+uv run --no-project --with hydra-core==1.3.2 python - <<'PYTHON'
+from pathlib import Path
+from hydra import compose, initialize_config_dir
+
+with initialize_config_dir(config_dir=str(Path("examples").resolve()), version_base="1.1"):
+    for path in sorted(Path("examples").glob("*.yaml")):
+        model = compose(config_name=path.stem).actor.model
+        print(path.stem, model.actor_type, model.exploration_type)
+PYTHON
 ```
 
-RLinf 子模块为未修改的 upstream 基座（0 ahead）+ ARISE 技术提交；需要时执行
-`git -C RLinf fetch upstream` 同步。
+预期输出
 
-## 引用
+```text
+peg_insertion_side residual gaussian
+robodojo_build_tower residual gsde
+t5_letter_ensemble residual gaussian
+```
 
-ARISE 技术报告正在筹备中，arXiv 链接 coming soon。如果你在研究中使用了 ARISE，请引用：
+**安装 ManiSkill 训练环境。** 在配有 NVIDIA GPU 的 Linux 机器上，运行子模块内的安装器。OpenPI 安装器中对应的环境名为 `maniskill_libero`。
+
+```bash
+(cd RLinf && bash requirements/install.sh embodied --model openpi --env maniskill_libero)
+source RLinf/.venv/bin/activate
+```
+
+运行 Peg 可从 RLinf 的 [Stage 1 Token 配置][peg-stage1]和 [Stage 2 TD3 配置][peg-stage2]入手。填写 VLA 和 Token checkpoint 路径，按硬件设置采样与环境参数，再接入 [ARISE 的 Peg 配置][peg-config]。报告使用的 π0.5 基座在 400 条示范上进行 5,000 步 BC，交接前每步的损失权重为交接后的 5 倍。T5 和搭塔已提供算法与模型配置，两个任务的训练和测试环境适配器待发布。
+
+<details>
+<summary><strong>Replay 数据与采样约定</strong></summary>
+
+- 归一化动作范围为 `[-1, 1]`。每条 transition 保存当时的 VLA 参考动作。
+- 成功锚点使用 `success_flags` 和 `dones`，并设置 `algorithm.reference_dropout_prob: 0.0`。对稀疏的单位成功奖励，数据接入时会推导整条轨迹的成功标记；自行构建 Replay 时也可以直接提供该字段。[Replay 数据接入][replay]
+- gSDE 矩阵与向量化环境的槽位一一对应，跨动作块应保持槽位身份稳定。checkpoint 目前未保存各槽位的探索随机流状态。
+
+</details>
+
+<a id="release"></a>
+## 开源资源
+
+| 资源 | 获取方式 |
+|:--|:--|
+| 技术报告（PDF / arXiv）与项目主页 | Coming soon |
+| 参考 VLA 权重 | [T5 π0.5][t5-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
+| ManiSkill Peg 示范数据 | [400 条 LeRobot 格式的成功轨迹][peg-demos] |
+| ARISE 任务配置 | [T5][t5-config] · [搭塔][tower-config] · [Peg][peg-config] |
+
+[T5 模型页][t5-model]提供 FP32 动作权重（`source19.npz`）及清单。**86.5%**（173/200）是 VLA 从完整场景到达合格交接状态的比例；结果表中的 **28%** 是从固定交接起点出发完成插入的成功率。
+
+<a id="cite"></a>
+## 引用与联系
 
 ```bibtex
 @misc{lu2026arise,
   title  = {ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice},
   author = {Lu, Junyu and Liu, Jinwei and Weng, Shichao and Zhou, Yuhua and Qian, Cheng and Luo, Haojie and Zhang, Wantong and Wang, Zhiqiang and Feng, Zixuan and Wang, Rongfeng and Xiao, Chuan and Zheng, Shuyuan and Du, Jinwei and Feng, Tiancheng and Li, Xi},
   year   = {2026},
-  note   = {Technical report, arXiv link coming soon},
+  note   = {Technical report},
 }
 ```
+
+第一作者：[Junyu Lu](mailto:jun_yu_lu@163.com) · 通讯作者：[Xi Li](mailto:lixi@dobot-robots.com)
+
+ARISE 基于 [RLinf](https://github.com/RLinf/RLinf) 开发，代码使用 [Apache License 2.0](LICENSE)。第三方代码归属见 [NOTICE](NOTICE)。
+
+[t5-config]: examples/t5_letter_ensemble.yaml
+[tower-config]: examples/robodojo_build_tower.yaml
+[peg-config]: examples/peg_insertion_side.yaml
+[policy]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/models/embodiment/mlp_policy/rlt_td3_mlp_policy.py
+[worker]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/workers/actor/fsdp_rlt_td3_policy_worker.py
+[replay]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/workers/actor/fsdp_rlt_ac_policy_worker.py
+[peg-stage1]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/sft/config/maniskill_rlt_stage1_sft_openpi_pi05.yaml
+[peg-stage2]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/embodiment/config/maniskill_rlt_stage2_td3_mlp.yaml
+[t5-model]: https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05
+[wall-model]: https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo
+[peg-demos]: https://huggingface.co/datasets/RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ

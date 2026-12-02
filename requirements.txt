@@ -1,0 +1,9 @@
+# ARISE has no direct Python dependencies: it is a packaging layer over the
+# RLinf submodule (RLinf/), which builds its own uv environment including PyTorch,
+# Ray, FSDP, ManiSkill, and the OpenPI (pi0.5) stack. Install it with:
+#
+#   cd RLinf
+#   bash requirements/install.sh embodied --model openpi --env maniskill_libero
+#   source .venv/bin/activate
+#
+# See README.md (Environment setup) for details.
