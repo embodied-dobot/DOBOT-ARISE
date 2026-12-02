@@ -15,6 +15,7 @@
         <img src="assets/dobot-logo-horizontal.png" alt="Dobot Robotics" width="105">
       </a>
       <nav aria-label="Page sections">
+        <a href="#overview">Overview</a>
         <a href="#results">Results</a>
         <a href="#method">Method</a>
         <a href="#benchmarks">Benchmarks</a>
@@ -25,21 +26,10 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Anchored Residual Improvement from Successful Experience</p>
-          <h1>Understanding Failure Modes and Improving the Performance of RLT in Practice</h1>
-          <p class="hero-summary">ARISE studies how RL Token training can fail in precision manipulation and improves a frozen vision-language-action model by learning corrections to its actions.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/embodied-dobot/DOBOT-ARISE">View code</a>
-            <span class="button pending">Paper · Coming soon</span>
-          </div>
-        </div>
-        <figure class="hero-photo">
-          <img src="assets/robodojo_build_tower.png" alt="Two simulated robot arms assembling a block tower" fetchpriority="high">
-          <figcaption><strong>Build Tower</strong><span>RoboDojo</span></figcaption>
-        </figure>
+    <section id="overview" class="hero">
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Anchored Residual Improvement from Successful Experience</p>
+        <h1><span>ARISE</span> · Understanding Failure Modes and Improving the Performance of RLT in Practice</h1>
       </div>
       <div class="wrap byline">
         <p>Junyu Lu<sup>1,*</sup> · Jinwei Liu<sup>1,*</sup> · Shichao Weng<sup>1,*</sup> · Yuhua Zhou<sup>2</sup> · Cheng Qian<sup>1</sup> · Haojie Luo<sup>1</sup> · Wantong Zhang<sup>1</sup><br>
@@ -47,6 +37,41 @@
         Jinwei Du<sup>4,†</sup> · Tiancheng Feng<sup>1,†</sup> · Xi Li<sup>1,‡</sup></p>
         <p class="affiliations"><sup>1</sup>Dobot Robotics · <sup>2</sup>Zhejiang University · <sup>3</sup>Osaka University · <sup>4</sup>Independent Researcher</p>
         <p class="affiliations">* Equal contribution · † Project leads · ‡ Corresponding author</p>
+      </div>
+      <div class="wrap">
+        <div class="actions">
+          <a class="button primary" href="https://github.com/embodied-dobot/DOBOT-ARISE">View code</a>
+          <span class="button pending">Paper · Coming soon</span>
+        </div>
+        <p class="hero-summary">ARISE studies why RL Token training loses precision and shows how a small residual policy can improve an existing vision-language-action model through online reinforcement learning.</p>
+        <div class="demo">
+          <div class="demo-content">
+            <h2>Simulation rollouts</h2>
+            <p>Four frames from each trajectory illustrate the movement from approach to task completion.</p>
+            <div id="demo-tasks" class="demo-tasks" role="group" aria-label="Choose a rollout" hidden>
+              <button type="button" data-task="tower" aria-pressed="true">Build Tower</button>
+              <button type="button" data-task="t5" aria-pressed="false">Letter Ensemble</button>
+              <button type="button" data-task="peg" aria-pressed="false">Side Peg Insertion</button>
+            </div>
+          </div>
+          <figure>
+            <div class="demo-screen">
+              <img id="rollout-frame" src="assets/tower-1.webp" alt="RoboDojo Build Tower rollout, frame 1 of 4" fetchpriority="high">
+            </div>
+            <figcaption>
+              <span id="frame-label">RoboDojo · Frame 1 of 4</span>
+              <div id="demo-controls" class="demo-controls" hidden>
+                <button type="button" id="play-frame">Play</button>
+                <input id="frame-number" type="range" min="1" max="4" value="1" aria-label="Rollout frame">
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="highlights">
+          <div><dt>560</dt><dd>Online episodes for ARISE to reach 78% on T5</dd></div>
+          <div><dt>1,200</dt><dd>Online episodes for RLInf-RLT + LayerNorm to reach 78%</dd></div>
+          <div><dt>3</dt><dd>Manipulation benchmarks</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -57,10 +82,8 @@
       </div>
       <div class="result-grid">
         <div class="metrics">
-          <p class="result-label">Online episodes to reach 78% test success</p>
-          <div class="metric"><strong>560</strong><span>ARISE</span></div>
-          <div class="metric baseline"><strong>1,200</strong><span>RLInf-RLT + Critic LayerNorm</span></div>
-          <p class="result-note">Both methods were evaluated from the same 100 post-handoff starts with exploration disabled. Over rounds 0–100, test nAUC was 70.78% for ARISE and 63.27% for the LayerNorm baseline.</p>
+          <p>Both methods were evaluated from the same 100 post-handoff starts with exploration disabled.</p>
+          <p class="result-note"><strong>70.78% vs. 63.27%</strong><br>Normalized area under the test success curve across rounds 0–100.</p>
         </div>
         <figure class="plot">
           <a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" alt="Training and test curves for T5 showing that ARISE reaches 78 percent test success earlier" loading="lazy"></a>
@@ -73,6 +96,11 @@
         <div class="section-heading">
           <h2>How ARISE works</h2>
           <p>The Actor starts by following the legal VLA reference and learns residual corrections from the Critic. Successful executions provide imitation targets during training.</p>
+        </div>
+        <div class="method-steps">
+          <div><h3>Start from the VLA action</h3><p>A zero-initialized residual starts from the legal reference action and learns corrections.</p></div>
+          <div><h3>Stabilize Critic updates</h3><p>LayerNorm stabilizes value estimates. Split-path clipping gives the Critic legal actions and preserves the Actor’s imitation gradient.</p></div>
+          <div><h3>Reuse successful experience</h3><p>The Actor imitates recorded actions on successful trajectories and uses the VLA reference on the remaining samples.</p></div>
         </div>
         <figure class="method-figure">
           <a href="assets/arise_method_overview.png"><img src="assets/arise_method_overview.png" alt="Five ARISE techniques covering clipping, LayerNorm, the residual actor, success anchors, and chunk-level exploration" loading="lazy"></a>
@@ -142,6 +170,7 @@
     <span>Dobot Robotics</span>
     <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/LICENSE">Apache 2.0</a>
   </footer>
+  <script src="demo.js" defer></script>
   <script>
     const copy = document.getElementById('copy');
     if (navigator.clipboard && window.isSecureContext) {
