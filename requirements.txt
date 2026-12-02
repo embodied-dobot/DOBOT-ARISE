@@ -1,0 +1,22 @@
+# Runtime dependencies for DOBOT ARISE.
+# TODO: pin versions once the stack is finalised.
+
+# --- core ---
+numpy
+scipy
+pyyaml
+tqdm
+
+# --- deep learning ---
+# torch          # install the CUDA-matched build separately, see README
+# torchvision
+# transformers
+
+# --- robot / simulation ---
+# mujoco
+# isaacsim       # installed via NVIDIA's channel, not pip
+
+# --- data ---
+# h5py
+# pandas
+# lerobot
