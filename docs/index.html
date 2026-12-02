@@ -6,7 +6,7 @@
   <title>ARISE · Understanding Failure Modes and Improving the Performance of RLT in Practice</title>
   <meta name="description" content="How can online reinforcement learning refine a frozen robot policy? Explore the ARISE study through recorded manipulation trajectories, learning curves and the training method.">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=showcase">
+  <link rel="stylesheet" href="style.css?v=t5-first">
   <script src="demo.js?v=task-videos" defer></script>
   <script src="curves.js?v=paired-curves" defer></script>
 </head>
@@ -34,19 +34,19 @@
         </div>
       </div>
       <figure class="theater" aria-label="Recorded simulation rollouts">
-        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboDojo</span></div>
+        <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboFineMani</span></div>
         <div class="screen">
-          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/tower-poster.webp" aria-label="Build Tower simulation rollout">
-            <source src="assets/tower-rollout.mp4" type="video/mp4">
-            <a href="assets/tower-rollout.mp4">Download the Build Tower video</a>
+          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/t5-arise-r100-full-r-poster.webp" aria-label="Letter Ensemble simulation rollout">
+            <source src="assets/t5-arise-r100-full-r.mp4" type="video/mp4">
+            <a href="assets/t5-arise-r100-full-r.mp4">Download the Letter Ensemble video</a>
           </video>
         </div>
         <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
-          <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" aria-pressed="true">Build Tower</button>
-          <button type="button" data-task="t5" data-src="assets/t5-rollout.mp4" data-poster="assets/t5-poster.webp" data-suite="RoboFineMani" aria-pressed="false">Letter Ensemble</button>
+          <button type="button" data-task="t5" data-src="assets/t5-arise-r100-full-r.mp4" data-poster="assets/t5-arise-r100-full-r-poster.webp" data-suite="RoboFineMani" aria-pressed="true">Letter Ensemble</button>
+          <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" aria-pressed="false">Build Tower</button>
           <button type="button" data-task="peg" disabled>Side Peg Insertion</button>
         </div>
-        <noscript><p><a href="assets/t5-rollout.mp4">Letter Ensemble video</a></p></noscript>
+        <noscript><p><a href="assets/tower-rollout.mp4">Build Tower video</a></p></noscript>
       </figure>
     </section>
 
