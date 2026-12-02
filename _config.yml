@@ -6,3 +6,10 @@ description: >-
 theme: jekyll-theme-cayman
 show_downloads: false
 lang: en
+
+# Vendored submodules and tooling must not be processed by Liquid/Jekyll.
+# RLinf/README.zh-CN.md contains a literal "{{RLinf}" which is invalid Liquid.
+exclude:
+  - RLinf
+  - node_modules
+  - vendor
