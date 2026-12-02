@@ -6,10 +6,9 @@
   <title>ARISE · Understanding Failure Modes and Improving the Performance of RLT in Practice</title>
   <meta name="description" content="How can online reinforcement learning refine a frozen robot policy? Explore the ARISE study through recorded manipulation trajectories, learning curves and the training method.">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=method-reveal">
+  <link rel="stylesheet" href="style.css?v=paper-curves">
   <script src="demo.js?v=task-videos" defer></script>
   <script src="figure1.js" defer></script>
-  <script src="method.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,9 +44,9 @@
         <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
           <button type="button" data-task="t5" data-src="assets/t5-arise-r100-full-r.mp4" data-poster="assets/t5-arise-r100-full-r-poster.webp" data-suite="RoboFineMani" aria-pressed="true">Letter Ensemble</button>
           <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" aria-pressed="false">Build Tower</button>
-          <button type="button" data-task="peg" disabled>Side Peg Insertion</button>
+          <button type="button" data-task="peg" data-src="assets/peg-bc1500-r120.mp4" data-poster="assets/peg-bc1500-r120-poster.webp" data-suite="ManiSkill" aria-pressed="false" title="BC1500 VLA with a Round 120 RLT handoff">Side Peg Insertion</button>
         </div>
-        <noscript><p><a href="assets/tower-rollout.mp4">Build Tower video</a></p></noscript>
+        <noscript><p><a href="assets/tower-rollout.mp4">Build Tower video</a> · <a href="assets/peg-bc1500-r120.mp4">Side Peg Insertion video</a></p></noscript>
       </figure>
     </section>
 
@@ -94,22 +93,7 @@
     <section id="method" class="band wrap" aria-labelledby="method-title">
       <div class="section-intro"><div><p class="overline">Method</p><h2 id="method-title">Inside ARISE</h2></div>
         <p>The Actor learns a correction to each action chunk proposed by the frozen VLA. Five changes shape how those corrections are trained and explored.</p></div>
-      <figure class="method-art">
-        <div class="chart-tools" id="method-tools" hidden><button type="button" class="text-button" id="method-replay">Replay method</button></div>
-        <a class="method-frame" id="method-frame" href="assets/arise_method_overview.png">
-          <img src="assets/arise_method_overview.png" width="1660" height="606" alt="ARISE diagrams of split-path clipping, Critic LayerNorm, the residual Actor, success anchors and chunk-level gSDE" loading="lazy">
-          <svg class="method-reveal" viewBox="0 0 1660 606" aria-hidden="true" focusable="false" hidden>
-            <defs><clipPath id="arise-method-reveal">
-              <rect x="0" y="0" width="839" height="218"/>
-              <rect x="839" y="0" width="821" height="218"/>
-              <rect x="0" y="218" width="839" height="226"/>
-              <rect x="839" y="218" width="821" height="226"/>
-              <rect x="0" y="444" width="1660" height="162"/>
-            </clipPath></defs>
-            <image href="assets/arise_method_overview.png" width="1660" height="606" clip-path="url(#arise-method-reveal)"/>
-          </svg>
-        </a>
-      </figure>
+      <figure class="method-art"><a href="assets/arise_method_overview.png"><img src="assets/arise_method_overview.png" width="1660" height="606" alt="ARISE diagrams of split-path clipping, Critic LayerNorm, the residual Actor, success anchors and chunk-level gSDE" loading="lazy"></a></figure>
       <div class="method-notes">
         <details><summary>How are successful actions reused?</summary><p>On a successful trajectory the Actor imitates the recorded action. On other samples it stays close to the stored, clipped VLA reference.</p></details>
         <details><summary>What happens without Critic LayerNorm?</summary><p>On T5 the original Critic’s Q estimates grew during warm-up, and the policy reached 0% test success. LayerNorm kept the estimates bounded in this comparison and restored test success to 29%.</p><a href="assets/critic_layernorm_diagnostics.png"><img src="assets/critic_layernorm_diagnostics.png" width="1973" height="860" loading="lazy" alt="Warm-up Q, TD error, activation scale and action-gradient diagnostics on T5"></a></details>
