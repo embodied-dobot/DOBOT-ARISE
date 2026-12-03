@@ -11,8 +11,16 @@ function playPreview() {
 if (video && gallery) {
   const buttons = [...gallery.querySelectorAll('button[data-src]')];
   const source = video.querySelector('source');
-  const suite = document.getElementById('rollout-suite');
-  const title = document.getElementById('rollout-title');
+  const results = [...document.querySelectorAll('#rollout-results .rollout-result')];
+  const download = video.querySelector('a');
+  function selectResult(task) {
+    for (const result of results) {
+      const selected = result.id === 'result-' + task;
+      result.toggleAttribute('data-selected', selected);
+      result.hidden = !selected;
+    }
+  }
+  selectResult(gallery.querySelector('[aria-pressed="true"]').dataset.task);
   gallery.hidden = false;
   video.loop = !reducedMotion.matches;
 
@@ -24,8 +32,9 @@ if (video && gallery) {
       source.src = button.dataset.src;
       video.poster = button.dataset.poster;
       video.setAttribute('aria-label', button.dataset.title + ' simulation rollout');
-      if (title) title.textContent = button.dataset.title;
-      suite.textContent = button.dataset.suite;
+      selectResult(button.dataset.task);
+      download.href = button.dataset.src;
+      download.textContent = 'Download the ' + button.dataset.title + ' video';
       video.load();
       playPreview();
     });

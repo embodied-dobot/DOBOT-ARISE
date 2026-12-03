@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://embodied-dobot.github.io/DOBOT-ARISE/docs/">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=matched-rollouts-2">
-  <script src="demo.js?v=results-first-20261203" defer></script>
+  <link rel="stylesheet" href="style.css?v=rollout-results-3">
+  <script src="demo.js?v=rollout-results-3" defer></script>
   <script src="figure1.js?v=curve-start-1" defer></script>
 </head>
 <body>
@@ -74,8 +74,8 @@
     </section>
 
     <section id="demos" class="showcase wrap" aria-labelledby="demos-title">
-      <div class="section-heading compact"><div><p class="eyebrow">From policy to practice</p><h2 id="demos-title">ARISE in action</h2></div><p>Recorded simulation rollouts</p></div>
-      <div class="demo-layout">
+      <div class="section-heading compact"><div><p class="eyebrow">From policy to practice</p><h2 id="demos-title">ARISE in action</h2></div><p>Test success is measured with exploration off, using the same starts for both policies within each task.</p></div>
+      <div class="demo-layout" id="benchmarks">
         <figure class="theater" aria-label="Recorded simulation rollouts">
           <div class="screen">
             <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/letter-ensemble-arise-r100-full-r-poster.webp" aria-label="Letter Ensemble simulation rollout">
@@ -83,21 +83,50 @@
               <a href="assets/letter-ensemble-arise-r100-full-r.mp4">Download the Letter Ensemble video</a>
             </video>
           </div>
-          <div class="video-caption"><span id="rollout-title">Letter Ensemble</span><span id="rollout-suite">RoboFineMani</span></div>
+          <figcaption id="rollout-results" aria-live="polite">
+            <div class="rollout-result" id="result-letter-ensemble" data-selected>
+              <div class="rollout-info">
+                <h3>Letter Ensemble</h3>
+                <p>Post-handoff insertion · 100 starts</p>
+                <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/letter_ensemble.yaml" aria-label="Letter Ensemble task configuration">Task configuration</a>
+              </div>
+              <dl class="rollout-scores" aria-label="Closed-loop test success">
+                <div><dt>Frozen VLA</dt><dd>28%</dd></div>
+                <div><dt>ARISE · Round 100</dt><dd>86%</dd></div>
+              </dl>
+            </div>
+            <div class="rollout-result" id="result-tower">
+              <div class="rollout-info">
+                <h3>Build Tower</h3>
+                <p>Full bimanual episode · 50 layouts</p>
+                <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml" aria-label="Build Tower task configuration">Task configuration</a>
+              </div>
+              <dl class="rollout-scores" aria-label="Closed-loop test success">
+                <div><dt>Frozen VLA</dt><dd>60%</dd></div>
+                <div><dt>ARISE · Round 15</dt><dd>74%</dd></div>
+              </dl>
+            </div>
+            <div class="rollout-result" id="result-peg">
+              <div class="rollout-info">
+                <h3>Side Peg Insertion</h3>
+                <p>Post-handoff insertion · 100 starts</p>
+                <a href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/peg_insertion_side.yaml" aria-label="Side Peg Insertion task configuration">Task configuration</a>
+              </div>
+              <dl class="rollout-scores" aria-label="Closed-loop test success">
+                <div><dt>Frozen VLA</dt><dd>86%</dd></div>
+                <div><dt>ARISE · Round 120</dt><dd>99%</dd></div>
+              </dl>
+            </div>
+          </figcaption>
         </figure>
         <div class="demo-sidebar">
           <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
-            <button type="button" data-task="letter-ensemble" data-title="Letter Ensemble" data-src="assets/letter-ensemble-arise-r100-full-r.mp4" data-poster="assets/letter-ensemble-arise-r100-full-r-poster.webp" data-suite="RoboFineMani" aria-pressed="true"><img src="assets/letter-ensemble-arise-r100-full-r-poster.webp" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">RoboFineMani</span><span class="task-name">Letter Ensemble</span><span class="task-description">Align and insert a letter</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
-            <button type="button" data-task="tower" data-title="Build Tower" data-src="assets/tower-rollout.mp4?v=r15-hd-layout01-20261202" data-poster="assets/tower-poster.webp?v=r15-hd-layout01-20261202" data-suite="RoboDojo" aria-pressed="false"><img src="assets/tower-poster.webp?v=r15-hd-layout01-20261202" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">RoboDojo</span><span class="task-name">Build Tower</span><span class="task-description">Coordinate two robot arms</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
-            <button type="button" data-task="peg" data-title="Side Peg Insertion" data-src="assets/peg-bc1500-r120.mp4" data-poster="assets/peg-bc1500-r120-poster.webp" data-suite="ManiSkill" aria-pressed="false" title="BC1500 VLA with a Round 120 RLT handoff"><img src="assets/peg-bc1500-r120-poster.webp" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">ManiSkill</span><span class="task-name">Side Peg Insertion</span><span class="task-description">Align a peg with a side-facing hole</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
+            <button type="button" data-task="letter-ensemble" aria-controls="rollout-video result-letter-ensemble" data-title="Letter Ensemble" data-src="assets/letter-ensemble-arise-r100-full-r.mp4" data-poster="assets/letter-ensemble-arise-r100-full-r-poster.webp" aria-pressed="true"><img src="assets/letter-ensemble-arise-r100-full-r-poster.webp" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">RoboFineMani</span><span class="task-name">Letter Ensemble</span><span class="task-description">Align and insert a letter</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
+            <button type="button" data-task="tower" aria-controls="rollout-video result-tower" data-title="Build Tower" data-src="assets/tower-rollout.mp4?v=r15-hd-layout01-20261202" data-poster="assets/tower-poster.webp?v=r15-hd-layout01-20261202" aria-pressed="false"><img src="assets/tower-poster.webp?v=r15-hd-layout01-20261202" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">RoboDojo</span><span class="task-name">Build Tower</span><span class="task-description">Coordinate two robot arms</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
+            <button type="button" data-task="peg" aria-controls="rollout-video result-peg" data-title="Side Peg Insertion" data-src="assets/peg-bc1500-r120.mp4" data-poster="assets/peg-bc1500-r120-poster.webp" aria-pressed="false" title="BC1500 VLA with a Round 120 RLT handoff"><img src="assets/peg-bc1500-r120-poster.webp" width="88" height="72" alt=""><span class="task-text"><span class="task-suite">ManiSkill</span><span class="task-name">Side Peg Insertion</span><span class="task-description">Align a peg with a side-facing hole</span></span><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg></button>
           </div>
           <noscript><p><a href="assets/tower-rollout.mp4?v=r15-hd-layout01-20261202">Build Tower video</a> · <a href="assets/peg-bc1500-r120.mp4">Side Peg Insertion video</a></p></noscript>
         </div>
-      </div>
-      <div class="highlights" aria-label="Research highlights">
-        <div><strong>560 <span>episodes</span></strong><p>to reach 78% test success on Letter Ensemble</p></div>
-        <div><strong>74<span class="percent">%</span></strong><p>test success on Build Tower at Round 15</p></div>
-        <div><strong>3 <span>benchmarks</span></strong><p>RoboFineMani · RoboDojo · ManiSkill</p></div>
       </div>
     </section>
 
@@ -137,15 +166,6 @@
         <details><summary>What happens without Critic LayerNorm?<span aria-hidden="true">+</span></summary><p>On Letter Ensemble the original Critic’s Q estimates grew during warm-up, and the policy reached 0% test success. LayerNorm kept the estimates bounded in this comparison and restored test success to 29%.</p><a href="assets/critic_layernorm_diagnostics.png"><img src="assets/critic_layernorm_diagnostics.png" width="1973" height="860" loading="lazy" alt="Warm-up Q, TD error, activation scale and action-gradient diagnostics on Letter Ensemble"></a></details>
       </div>
     </section>
-
-    <section id="benchmarks" class="section bench" aria-labelledby="bench-title"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">Across environments</p><h2 id="bench-title">Precision manipulation</h2></div><p>Closed-loop test success with exploration disabled. Each policy is evaluated on the same starts within its task.</p></div>
-      <div class="trials">
-        <article><div class="trial-image"><img src="assets/letter_ensemble.png" alt="A robot aligns a letter above a wooden slot" width="224" height="224" loading="lazy"><span>RoboFineMani</span></div><div class="trial-info"><h3>Letter Ensemble</h3><p>Post-handoff insertion · 100 starts</p><dl><div><dt>Frozen VLA</dt><dd>28<span>%</span></dd></div><div><dt>ARISE · Round 100</dt><dd>86<span>%</span></dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/letter_ensemble.yaml" aria-label="Letter Ensemble task configuration">Task configuration</a></div></article>
-        <article><div class="trial-image"><img src="assets/robodojo_build_tower.png" alt="Two robot arms assemble a tabletop tower" width="640" height="480" loading="lazy"><span>RoboDojo</span></div><div class="trial-info"><h3>Build Tower</h3><p>Full bimanual episode · 50 layouts</p><dl><div><dt>Frozen VLA</dt><dd>60<span>%</span></dd></div><div><dt>ARISE · Round 15</dt><dd>74<span>%</span></dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml" aria-label="Build Tower task configuration">Task configuration</a></div></article>
-        <article><div class="trial-image"><img src="assets/peg_insertion.png" alt="A robot gripper inserts a peg into a side-facing hole" width="384" height="384" loading="lazy"><span>ManiSkill</span></div><div class="trial-info"><h3>Side Peg Insertion</h3><p>Post-handoff insertion · 100 starts</p><dl><div><dt>Frozen VLA</dt><dd>86<span>%</span></dd></div><div><dt>ARISE · Round 120</dt><dd>99<span>%</span></dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/peg_insertion_side.yaml" aria-label="Side Peg Insertion task configuration">Task configuration</a></div></article>
-      </div>
-    </div></section>
 
     <section id="citation" class="section citation wrap" aria-labelledby="cite-title">
       <div class="citation-intro"><p class="eyebrow">Reference</p><h2 id="cite-title">Build on ARISE</h2><p class="cite-description">Code, experiments and the study behind the method.</p><div class="contacts"><p>Research contact</p><a href="mailto:jun_yu_lu@163.com">Junyu Lu</a><span> · </span><a href="mailto:lixi@dobot-robots.com">Guanwu Li</a></div></div>
