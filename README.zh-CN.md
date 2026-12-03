@@ -17,7 +17,7 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</su
 
 ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来修正 VLA 给出的动作。技术报告从 RL Token 训练中的两种失败入手：Critic 会给无效动作极高的 Q 值，Actor 也可能在预热后丢失 VLA 原本会做的动作。
 
-在 **T5 · Letter Ensemble** 上，ARISE 用 **560 条在线轨迹**达到 **78% 测试成功率**，加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到同一水平。
+在 **Letter Ensemble** 上，ARISE 用 **560 条在线轨迹**达到 **78% 测试成功率**，加入 Critic LayerNorm 的 RLInf-RLT 用 **1,200 条**达到同一水平。
 
 <a id="news"></a>
 ## 项目动态
@@ -30,25 +30,25 @@ ARISE 冻结视觉语言动作模型（VLA），只训练一个小型策略来�
 点击任务可查看对应的 YAML 配置。
 
 <table align="center"><tr>
-<td align="center" width="33%"><a href="examples/t5_letter_ensemble.yaml"><img src="assets/t5_letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"><br><b>T5 · Letter Ensemble</b></a><br><sub>RoboFineMani · 交接后插入</sub></td>
+<td align="center" width="33%"><a href="examples/letter_ensemble.yaml"><img src="assets/letter_ensemble.png" height="145" alt="夹爪将字母与槽口对齐"><br><b>Letter Ensemble</b></a><br><sub>RoboFineMani · 交接后插入</sub></td>
 <td align="center" width="33%"><a href="examples/robodojo_build_tower.yaml"><img src="assets/robodojo_build_tower.png" height="145" alt="双臂协作完成搭塔"><br><b>搭塔</b></a><br><sub>RoboDojo · 双臂全程</sub></td>
 <td align="center" width="33%"><a href="examples/peg_insertion_side.yaml"><img src="assets/peg_insertion.png" height="145" alt="机械臂将插销对准侧孔"><br><b>侧向插销</b></a><br><sub>ManiSkill · 交接后插入</sub></td>
 </tr></table>
 
-想看探索噪声的实现，可以对照使用高斯动作噪声的 [T5][t5-config] 和使用 gSDE 的[搭塔][tower-config]：搭塔中每个环境连续两个动作块复用同一噪声矩阵。想看两阶段训练流程，可以从 ManiSkill 插销的 [RL Token 训练配置][peg-stage1] 和 [TD3 训练配置][peg-stage2] 入手。
+想看探索噪声的实现，可以对照使用高斯动作噪声的 [Letter Ensemble][letter-config] 和使用 gSDE 的[搭塔][tower-config]：搭塔中每个环境连续两个动作块复用同一噪声矩阵。想看两阶段训练流程，可以从 ManiSkill 插销的 [RL Token 训练配置][peg-stage1] 和 [TD3 训练配置][peg-stage2] 入手。
 
 <a id="results"></a>
 ## 实验结果
 
-<p align="center"><a href="assets/t5_teaser.png"><img src="assets/t5_teaser.png" width="520" alt="T5 训练与测试成功率随在线采样量的变化"></a></p>
+<p align="center"><a href="assets/letter_ensemble_teaser.png"><img src="assets/letter_ensemble_teaser.png" width="520" alt="Letter Ensemble 训练与测试成功率随在线采样量的变化"></a></p>
 
 | 任务 | 策略接管范围 | 冻结 VLA | ARISE 预热后 | ARISE 在线训练后 |
 |:--|:--|--:|--:|:--|
-| [T5 · Letter Ensemble][t5-config] | 交接后的字母插入阶段 · 100 个起点 | 28% | 35% | 第 100 轮 **86%** |
+| [Letter Ensemble][letter-config] | 交接后的字母插入阶段 · 100 个起点 | 28% | 35% | 第 100 轮 **86%** |
 | [RoboDojo 搭塔][tower-config] | 双臂搭塔全程 · 50 个布局 | 60% | 66% | 第 15 轮 **74%**，第 20 轮 72% |
 | [ManiSkill 侧向插销][peg-config] | 交接后的插入阶段 · 100 个起点 | 86% | 92% | 第 120 轮 **99%** |
 
-表中均为关闭探索噪声后的闭环测试成功率。同一任务的各轮测评使用相同起点。T5 第 0–100 轮测试成功率曲线的归一化面积（nAUC）为 **70.78%**，RLInf-RLT + Critic LayerNorm 为 **63.27%**。
+表中均为关闭探索噪声后的闭环测试成功率。同一任务的各轮测评使用相同起点。Letter Ensemble 第 0–100 轮测试成功率曲线的归一化面积（nAUC）为 **70.78%**，RLInf-RLT + Critic LayerNorm 为 **63.27%**。
 
 <a id="method"></a>
 ## 方法
@@ -65,15 +65,15 @@ Actor 接收 RL Token、机器人本体状态以及冻结 VLA 的参考动作块
 | 成功锚点 | 成功轨迹里已执行的步以实际动作为模仿目标，其余步使用当时保存的 VLA 参考动作。 | `algorithm.success_anchor` |
 | Chunk 级 gSDE | 将 Actor 最后一个隐藏层的特征乘以噪声矩阵，一次生成整个动作块的扰动。每个环境每隔 *n* 个动作块重采矩阵。 | `actor.model.exploration_type: gsde` 和同层的 `gsde_share_chunks` |
 
-报告中的 T5 和 Peg 使用高斯探索。搭塔示例采用 gSDE，`n=2`，矩阵元素标准差为 `0.1`。当前发布实现中的 gSDE 用于采样，Actor 更新沿用 TD3 配置中的高斯动作噪声。
+报告中的 Letter Ensemble 和 Peg 使用高斯探索。搭塔示例采用 gSDE，`n=2`，矩阵元素标准差为 `0.1`。当前发布实现中的 gSDE 用于采样，Actor 更新沿用 TD3 配置中的高斯动作噪声。
 
 <a id="critic-diagnostics"></a>
 <details>
-<summary><strong>T5 的 Critic 为何失稳？</strong></summary>
+<summary><strong>Letter Ensemble 的 Critic 为何失稳？</strong></summary>
 
 预热 30,000 次后，原版 Critic 在固定样本上的平均 Q 达到 218 万，而单条轨迹的回报上界为 1。将 Actor 的 Q 项权重置零后，同一个无 LayerNorm 的 Critic 保持稳定。加上 Critic LayerNorm 后，Actor 可以继续优化 Q，预热后的测试成功率由 0% 恢复到 29%。
 
-<p align="center"><img src="assets/critic_layernorm_diagnostics.png" width="850" alt="三种 T5 预热设置的 Critic 动态与闭环测试"></p>
+<p align="center"><img src="assets/critic_layernorm_diagnostics.png" width="850" alt="三种 Letter Ensemble 预热设置的 Critic 动态与闭环测试"></p>
 
 </details>
 
@@ -104,7 +104,7 @@ PYTHON
 ```text
 peg_insertion_side residual gaussian
 robodojo_build_tower residual gsde
-t5_letter_ensemble residual gaussian
+letter_ensemble residual gaussian
 ```
 
 **安装 ManiSkill 训练环境。** 在配有 NVIDIA GPU 的 Linux 机器上，运行子模块内的安装器。OpenPI 安装器中对应的环境名为 `maniskill_libero`。
@@ -114,7 +114,7 @@ t5_letter_ensemble residual gaussian
 source RLinf/.venv/bin/activate
 ```
 
-运行 Peg 可从 RLinf 的 [Stage 1 Token 配置][peg-stage1]和 [Stage 2 TD3 配置][peg-stage2]入手。填写 VLA 和 Token checkpoint 路径，按硬件设置采样与环境参数，再接入 [ARISE 的 Peg 配置][peg-config]。报告使用的 π0.5 基座在 400 条示范上进行 5,000 步 BC，交接前每步的损失权重为交接后的 5 倍。T5 和搭塔已提供算法与模型配置，两个任务的训练和测试环境适配器待发布。
+运行 Peg 可从 RLinf 的 [Stage 1 Token 配置][peg-stage1]和 [Stage 2 TD3 配置][peg-stage2]入手。填写 VLA 和 Token checkpoint 路径，按硬件设置采样与环境参数，再接入 [ARISE 的 Peg 配置][peg-config]。报告使用的 π0.5 基座在 400 条示范上进行 5,000 步 BC，交接前每步的损失权重为交接后的 5 倍。Letter Ensemble 和搭塔已提供算法与模型配置，两个任务的训练和测试环境适配器待发布。
 
 <details>
 <summary><strong>Replay 数据与采样约定</strong></summary>
@@ -132,11 +132,11 @@ source RLinf/.venv/bin/activate
 |:--|:--|
 | 技术报告（PDF / arXiv） | Coming soon |
 | 项目主页 | [ARISE](https://embodied-dobot.github.io/DOBOT-ARISE/) |
-| 参考 VLA 权重 | [T5 π0.5][t5-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
+| 参考 VLA 权重 | [Letter Ensemble π0.5][letter-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
 | ManiSkill Peg 示范数据 | [400 条 LeRobot 格式的成功轨迹][peg-demos] |
-| ARISE 任务配置 | [T5][t5-config] · [搭塔][tower-config] · [Peg][peg-config] |
+| ARISE 任务配置 | [Letter Ensemble][letter-config] · [搭塔][tower-config] · [Peg][peg-config] |
 
-[T5 模型页][t5-model]提供 FP32 动作权重（`source19.npz`）及清单。**86.5%**（173/200）是 VLA 从完整场景到达合格交接状态的比例；结果表中的 **28%** 是从固定交接起点出发完成插入的成功率。
+[Letter Ensemble 模型页][letter-model]提供 FP32 动作权重（`source19.npz`）及清单。**86.5%**（173/200）是 VLA 从完整场景到达合格交接状态的比例；结果表中的 **28%** 是从固定交接起点出发完成插入的成功率。
 
 <a id="cite"></a>
 ## 引用
@@ -163,7 +163,7 @@ ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https:/
 - **项目咨询** · Dobot 上海工程团队，[embodied@dobot-robots.com](mailto:embodied@dobot-robots.com)
 - **问题反馈与功能建议** · [GitHub Issues](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose)
 
-[t5-config]: examples/t5_letter_ensemble.yaml
+[letter-config]: examples/letter_ensemble.yaml
 [tower-config]: examples/robodojo_build_tower.yaml
 [peg-config]: examples/peg_insertion_side.yaml
 [policy]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/models/embodiment/mlp_policy/rlt_td3_mlp_policy.py
@@ -171,6 +171,6 @@ ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https:/
 [replay]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/workers/actor/fsdp_rlt_ac_policy_worker.py
 [peg-stage1]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/sft/config/maniskill_rlt_stage1_sft_openpi_pi05.yaml
 [peg-stage2]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/embodiment/config/maniskill_rlt_stage2_td3_mlp.yaml
-[t5-model]: https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05
+[letter-model]: https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05
 [wall-model]: https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo
 [peg-demos]: https://huggingface.co/datasets/RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ

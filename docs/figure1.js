@@ -97,7 +97,7 @@
   async function start() {
     const [figure, data] = await Promise.all([
       fetchAsset(frame.dataset.figure).then(response => response.text()),
-      fetchAsset('data/t5-learning-curves.json').then(response => response.json()),
+      fetchAsset('data/letter-ensemble-learning-curves.json').then(response => response.json()),
     ]);
     svg = new DOMParser().parseFromString(figure, 'image/svg+xml').documentElement;
     if (svg.localName !== 'svg') throw new Error('Figure 1 SVG is missing');

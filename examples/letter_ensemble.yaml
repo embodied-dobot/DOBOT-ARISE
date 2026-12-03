@@ -1,10 +1,11 @@
 defaults:
-  # TODO: T5 (RoboFineMani@CoRL 2026) env configs are task-specific and not
-  # part of upstream RLinf. Provide your own env/train + env/eval groups here
-  # (e.g. env/t5_letter_ensemble@env.train), or point the defaults below at
-  # your implementation. The algorithm and model sections are complete.
-  # - env/t5_letter_ensemble@env.train
-  # - env/t5_letter_ensemble@env.eval
+  # TODO: Letter Ensemble (RoboFineMani@CoRL 2026) env configs are
+  # task-specific and not part of upstream RLinf. Provide your own env/train +
+  # env/eval groups here (e.g. env/letter_ensemble@env.train), or point the
+  # defaults below at your implementation. The algorithm and model sections
+  # are complete.
+  # - env/letter_ensemble@env.train
+  # - env/letter_ensemble@env.eval
   - hybrid_engines/fsdp@actor.fsdp_config
   - weight_syncer/patch_syncer@weight_syncer
   - override hydra/job_logging: stdout
@@ -28,7 +29,7 @@ runner:
   logger:
     log_path: "../results"
     project_name: rlinf
-    experiment_name: "t5_letter_ensemble_arise"
+    experiment_name: "letter_ensemble_arise"
     logger_backends: ["wandb"]
 
   max_epochs: 5000

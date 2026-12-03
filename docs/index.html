@@ -36,13 +36,13 @@
       <figure class="theater" aria-label="Recorded simulation rollouts">
         <div class="theater-top"><span>Simulation rollouts</span><span id="rollout-suite">RoboFineMani</span></div>
         <div class="screen">
-          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/t5-arise-r100-full-r-poster.webp" aria-label="Letter Ensemble simulation rollout">
-            <source src="assets/t5-arise-r100-full-r.mp4" type="video/mp4">
-            <a href="assets/t5-arise-r100-full-r.mp4">Download the Letter Ensemble video</a>
+          <video id="rollout-video" controls playsinline muted preload="metadata" poster="assets/letter-ensemble-arise-r100-full-r-poster.webp" aria-label="Letter Ensemble simulation rollout">
+            <source src="assets/letter-ensemble-arise-r100-full-r.mp4" type="video/mp4">
+            <a href="assets/letter-ensemble-arise-r100-full-r.mp4">Download the Letter Ensemble video</a>
           </video>
         </div>
         <div id="demo-tasks" class="task-switch" role="group" aria-label="Select a task" hidden>
-          <button type="button" data-task="t5" data-src="assets/t5-arise-r100-full-r.mp4" data-poster="assets/t5-arise-r100-full-r-poster.webp" data-suite="RoboFineMani" aria-pressed="true">Letter Ensemble</button>
+          <button type="button" data-task="letter-ensemble" data-src="assets/letter-ensemble-arise-r100-full-r.mp4" data-poster="assets/letter-ensemble-arise-r100-full-r-poster.webp" data-suite="RoboFineMani" aria-pressed="true">Letter Ensemble</button>
           <button type="button" data-task="tower" data-src="assets/tower-rollout.mp4" data-poster="assets/tower-poster.webp" data-suite="RoboDojo" aria-pressed="false">Build Tower</button>
           <button type="button" data-task="peg" data-src="assets/peg-bc1500-r120.mp4" data-poster="assets/peg-bc1500-r120-poster.webp" data-suite="ManiSkill" aria-pressed="false" title="BC1500 VLA with a Round 120 RLT handoff">Side Peg Insertion</button>
         </div>
@@ -66,7 +66,7 @@
     <section id="results" class="band results" aria-labelledby="results-title">
       <div class="wrap results-grid">
         <div class="result-story">
-          <p class="overline">T5 · Letter Ensemble</p>
+          <p class="overline">Letter Ensemble</p>
           <h2 id="results-title">Learning from fewer episodes</h2>
           <p>ARISE reaches <strong>78% test success</strong> after 560 online episodes. RLInf-RLT with Critic LayerNorm first reaches the same score after 1,200.</p>
           <dl class="scorecard">
@@ -77,15 +77,15 @@
         <div class="chart-card">
           <div class="chart-tools"><button type="button" class="text-button" id="curve-replay" hidden>Replay both</button></div>
           <figure class="paper-figure">
-            <div id="curve-pair" data-figure="assets/t5-figure1.svg" tabindex="0" role="img" aria-label="Paper Figure 1. Training success at 800 episodes is 88.75 percent for ARISE. ARISE and RLInf-RLT with LayerNorm first reach 78 percent on the test set after 560 and 1,200 episodes. Frozen VLA test success is 28 percent. Use the arrow keys to inspect the measured checkpoints.">
-              <img src="assets/t5-figure1.svg" width="391" height="228" alt="Paper Figure 1, training and test success curves">
+            <div id="curve-pair" data-figure="assets/letter-ensemble-figure1.svg" tabindex="0" role="img" aria-label="Paper Figure 1. Training success at 800 episodes is 88.75 percent for ARISE. ARISE and RLInf-RLT with LayerNorm first reach 78 percent on the test set after 560 and 1,200 episodes. Frozen VLA test success is 28 percent. Use the arrow keys to inspect the measured checkpoints.">
+              <img src="assets/letter-ensemble-figure1.svg" width="391" height="228" alt="Paper Figure 1, training and test success curves">
             </div>
             <figcaption>Training averaged over five rounds · Test on 100 fixed starts with exploration off</figcaption>
           </figure>
           <div class="chart-inspect"><label for="curve-point">Checkpoint</label><input id="curve-point" type="range" min="0" max="20" value="7"><output id="curve-readout" for="curve-point"></output></div>
           <p id="curve-note" class="small" role="status"></p>
-          <details class="chart-values"><summary>Measured values</summary><div class="value-scroll"><table id="curve-table"><thead><tr><th rowspan="2" scope="col">Episodes</th><th colspan="2" scope="colgroup">Training (%)</th><th colspan="2" scope="colgroup">Test (%)</th></tr><tr><th>ARISE</th><th>RLInf-RLT + LN</th><th>ARISE</th><th>RLInf-RLT + LN</th></tr></thead><tbody></tbody></table></div><a href="data/t5-learning-curves.json">Download curve data</a></details>
-          <noscript><a href="data/t5-learning-curves.json">Read the training and test measurements</a></noscript>
+          <details class="chart-values"><summary>Measured values</summary><div class="value-scroll"><table id="curve-table"><thead><tr><th rowspan="2" scope="col">Episodes</th><th colspan="2" scope="colgroup">Training (%)</th><th colspan="2" scope="colgroup">Test (%)</th></tr><tr><th>ARISE</th><th>RLInf-RLT + LN</th><th>ARISE</th><th>RLInf-RLT + LN</th></tr></thead><tbody></tbody></table></div><a href="data/letter-ensemble-learning-curves.json">Download curve data</a></details>
+          <noscript><a href="data/letter-ensemble-learning-curves.json">Read the training and test measurements</a></noscript>
         </div>
       </div>
     </section>
@@ -96,14 +96,14 @@
       <figure class="method-art"><a href="assets/arise_method_overview.png"><img src="assets/arise_method_overview.png" width="1660" height="606" alt="ARISE diagrams of split-path clipping, Critic LayerNorm, the residual Actor, success anchors and chunk-level gSDE" loading="lazy"></a></figure>
       <div class="method-notes">
         <details><summary>How are successful actions reused?</summary><p>On a successful trajectory the Actor imitates the recorded action. On other samples it stays close to the stored, clipped VLA reference.</p></details>
-        <details><summary>What happens without Critic LayerNorm?</summary><p>On T5 the original Critic’s Q estimates grew during warm-up, and the policy reached 0% test success. LayerNorm kept the estimates bounded in this comparison and restored test success to 29%.</p><a href="assets/critic_layernorm_diagnostics.png"><img src="assets/critic_layernorm_diagnostics.png" width="1973" height="860" loading="lazy" alt="Warm-up Q, TD error, activation scale and action-gradient diagnostics on T5"></a></details>
+        <details><summary>What happens without Critic LayerNorm?</summary><p>On Letter Ensemble the original Critic’s Q estimates grew during warm-up, and the policy reached 0% test success. LayerNorm kept the estimates bounded in this comparison and restored test success to 29%.</p><a href="assets/critic_layernorm_diagnostics.png"><img src="assets/critic_layernorm_diagnostics.png" width="1973" height="860" loading="lazy" alt="Warm-up Q, TD error, activation scale and action-gradient diagnostics on Letter Ensemble"></a></details>
       </div>
     </section>
 
     <section id="benchmarks" class="band bench" aria-labelledby="bench-title"><div class="wrap">
       <div class="section-intro"><div><p class="overline">Benchmarks</p><h2 id="bench-title">Precision manipulation</h2></div><p>Closed-loop test success with exploration disabled. Each policy is evaluated on the same starts within its task.</p></div>
       <div class="trials">
-        <article><img src="assets/t5_letter_ensemble.png" alt="A robot aligns a letter above a wooden slot" width="224" height="224" loading="lazy"><div class="trial-info"><p class="section-label">RoboFineMani</p><h3>T5 · Letter Ensemble</h3><p>Post-handoff insertion · 100 starts</p></div><dl><div><dt>Frozen VLA</dt><dd>28%</dd></div><div><dt>ARISE · Round 100</dt><dd>86%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/t5_letter_ensemble.yaml" aria-label="T5 task configuration">Config</a></article>
+        <article><img src="assets/letter_ensemble.png" alt="A robot aligns a letter above a wooden slot" width="224" height="224" loading="lazy"><div class="trial-info"><p class="section-label">RoboFineMani</p><h3>Letter Ensemble</h3><p>Post-handoff insertion · 100 starts</p></div><dl><div><dt>Frozen VLA</dt><dd>28%</dd></div><div><dt>ARISE · Round 100</dt><dd>86%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/letter_ensemble.yaml" aria-label="Letter Ensemble task configuration">Config</a></article>
         <article><img src="assets/robodojo_build_tower.png" alt="Two robot arms assemble a tabletop tower" width="640" height="480" loading="lazy"><div class="trial-info"><p class="section-label">RoboDojo</p><h3>Build Tower</h3><p>Full bimanual episode · 50 layouts</p></div><dl><div><dt>Frozen VLA</dt><dd>60%</dd></div><div><dt>ARISE · Round 15</dt><dd>74%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/robodojo_build_tower.yaml" aria-label="Build Tower task configuration">Config</a></article>
         <article><img src="assets/peg_insertion.png" alt="A robot gripper inserts a peg into a side-facing hole" width="384" height="384" loading="lazy"><div class="trial-info"><p class="section-label">ManiSkill</p><h3>Side Peg Insertion</h3><p>Post-handoff insertion · 100 starts</p></div><dl><div><dt>Frozen VLA</dt><dd>86%</dd></div><div><dt>ARISE · Round 120</dt><dd>99%</dd></div></dl><a class="config" href="https://github.com/embodied-dobot/DOBOT-ARISE/blob/main/examples/peg_insertion_side.yaml" aria-label="Side Peg Insertion task configuration">Config</a></article>
       </div>
