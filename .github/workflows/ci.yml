@@ -74,12 +74,12 @@ jobs:
                   if tag == "button" and attrs.get("data-task"):
                       self.tasks.add(attrs["data-task"])
                       if "disabled" not in attrs:
-                          self.videos.add(attrs["data-src"])
+                          self.videos.add(urlsplit(attrs["data-src"]).path)
 
           docs = Path("docs")
           page = ProjectPage()
           page.feed((docs / "index.html").read_text(encoding="utf-8"))
-          assert page.tasks == {"t5", "tower", "peg"}
+          assert page.tasks == {"letter-ensemble", "tower", "peg"}, f"Unexpected project-page tasks: {sorted(page.tasks)}"
           assert page.videos, "Expected a playable rollout"
           for video in page.videos:
               with (docs / video).open("rb") as handle:
