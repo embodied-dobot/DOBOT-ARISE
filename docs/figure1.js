@@ -7,7 +7,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const revealDurationMs = 3200;
   const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format;
-  let svg, panels, layers, markers, training, test, lastEpisode, selected;
+  let svg, panels, layers, markers, firstObservations, training, test, lastEpisode, selected;
   let animation = 0, progress = 1;
 
   async function fetchAsset(path) {
@@ -18,6 +18,7 @@
 
   function reveal(fraction) {
     progress = fraction;
+    firstObservations.setAttribute('display', fraction < 1 ? 'inline' : 'none');
     for (const panel of panels) {
       panel.setAttribute('width', Number(panel.dataset.extent) * fraction);
     }
@@ -36,11 +37,15 @@
     cancelAnimationFrame(animation);
     if (motion.matches) {
       reveal(1);
+      updateReadout(test.length - 1);
       return;
     }
     const started = performance.now();
+    let index = 0;
     function animate(now) {
       reveal(Math.min(1, (now - started) / revealDurationMs));
+      while (index + 1 < test.length && test[index + 1].episodes <= progress * lastEpisode) index++;
+      if (selected !== index) updateReadout(index);
       if (progress < 1) animation = requestAnimationFrame(animate);
     }
     animate(started);
@@ -89,15 +94,18 @@
     panels = [...svg.querySelectorAll('[data-figure-panel]')];
     layers = [...svg.querySelectorAll('[data-reveal]')];
     markers = [...svg.querySelectorAll('[data-at-episode]')];
-    if (panels.length !== 2 || layers.length !== 5 || markers.length === 0) {
+    firstObservations = svg.querySelector('#curve-first-observations');
+    if (panels.length !== 2 || layers.length !== 5 || !markers.length || !firstObservations) {
       throw new Error('Figure 1 animation layers are missing');
     }
     training = new Map(data.training.map(point => [point.round, point]));
     test = data.test;
     lastEpisode = test[test.length - 1].episodes;
     slider.max = test.length - 1;
-    updateReadout(test.findIndex(point => point.episodes === data.firstAtThreshold.arise));
+    reveal(motion.matches ? 1 : 0);
+    updateReadout(motion.matches ? test.length - 1 : 0);
     frame.replaceChildren(svg);
+    slider.disabled = false;
     replay.hidden = false;
     replay.addEventListener('click', play);
     slider.addEventListener('input', () => select(Number(slider.value)));
@@ -110,16 +118,25 @@
       select(index);
     });
     motion.addEventListener('change', () => { if (motion.matches) play(); });
-    if ('IntersectionObserver' in window && !motion.matches) {
-      reveal(0);
+    if (motion.matches) return;
+    if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         if (progress === 0) play();
       }, {threshold: .15});
       observer.observe(frame);
+    } else {
+      play();
     }
   }
 
-  if (frame) start().catch(() => { note.textContent = 'The original figure and its measurements are available below.'; });
+  if (frame) start().catch(() => {
+    const image = frame.querySelector('img');
+    if (image) image.src = frame.dataset.figure;
+    const measurements = document.createElement('a');
+    measurements.href = 'data/letter-ensemble-learning-curves.json';
+    measurements.textContent = 'Read the training and test measurements';
+    note.replaceChildren(measurements);
+  });
 })();

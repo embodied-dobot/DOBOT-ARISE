@@ -12,9 +12,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://embodied-dobot.github.io/DOBOT-ARISE/docs/">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=case-study-20261203">
+  <link rel="stylesheet" href="style.css?v=matched-rollouts-2">
   <script src="demo.js?v=results-first-20261203" defer></script>
-  <script src="figure1.js?v=results-first-20261203" defer></script>
+  <script src="figure1.js?v=curve-start-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,13 +53,18 @@
       <p class="opening-copy">On Letter Ensemble, ARISE reaches <strong>78% test success in 560 online episodes</strong>. RLInf-RLT with Critic LayerNorm reaches the same score after <strong>1,200 episodes</strong>.</p>
       <div class="chart-card">
         <figure class="paper-figure">
-          <div id="curve-pair" data-figure="assets/letter-ensemble-figure1.svg" tabindex="0" role="img" aria-label="Paper Figure 1. Training success at 800 episodes is 88.75 percent for ARISE. ARISE and RLInf-RLT with LayerNorm first reach 78 percent on the test set after 560 and 1,200 episodes. Frozen VLA test success is 28 percent. Use the arrow keys to inspect the measured checkpoints."><img src="assets/letter-ensemble-figure1.svg" width="391" height="228" alt="Paper Figure 1, training and test success curves"></div>
+          <div id="curve-pair" data-figure="assets/letter-ensemble-figure1.svg?v=curve-start-1" tabindex="0" role="img" aria-label="Paper Figure 1. Training success at 800 episodes is 88.75 percent for ARISE. ARISE and RLInf-RLT with LayerNorm first reach 78 percent on the test set after 560 and 1,200 episodes. Frozen VLA test success is 28 percent. Use the arrow keys to inspect the measured checkpoints.">
+            <picture>
+              <source media="(scripting: none), (prefers-reduced-motion: reduce)" srcset="assets/letter-ensemble-figure1.svg?v=curve-start-1">
+              <img src="assets/letter-ensemble-figure1.svg?v=curve-start-1#curve-start" width="391" height="228" alt="Paper Figure 1, training and test success curves">
+            </picture>
+          </div>
           <figcaption>Training averaged over five rounds · Test on 100 fixed starts with exploration off</figcaption>
         </figure>
         <div class="figure-toolbar">
           <button type="button" class="text-button replay" id="curve-replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Replay</button>
           <label class="visually-hidden" for="curve-point">Online episodes</label>
-          <input id="curve-point" type="range" min="0" max="20" value="7">
+          <input id="curve-point" type="range" min="0" max="20" value="0" disabled>
           <output id="curve-readout" for="curve-point"></output>
         </div>
         <p id="curve-note" role="status"></p>
@@ -97,19 +102,28 @@
     </section>
 
     <section id="case-study" class="section case-study wrap" aria-labelledby="case-title">
-      <div class="section-heading"><div><p class="eyebrow">Case study</p><h2 id="case-title">Same start, three outcomes</h2></div><p>One matched Letter Ensemble start (letter &lsquo;o&rsquo;). All three policies share the identical reset and the same frozen-VLA prefix up to the qualified handoff; only the policy controlling the critical phase differs. <strong>Frozen VLA</strong> reaches the slot but presses the letter against its rim. <strong>RLInf-RLT</strong> lifts the letter away right after the handoff and drifts out of the workspace. <strong>ARISE</strong> completes the insertion.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Case study</p><h2 id="case-title">Same start, three outcomes</h2></div><p>One matched Letter Ensemble start (letter &lsquo;o&rsquo;). All three policies share the identical reset and the same frozen-VLA prefix up to the qualified handoff; only the policy controlling the critical phase differs.</p></div>
       <div class="case-grid">
         <figure class="case-card">
           <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-frozen-vla-poster.webp" aria-label="Frozen VLA rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-frozen-vla.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-frozen-vla.mp4">Download the Frozen VLA video</a></video></div>
-          <figcaption class="video-caption"><span>Frozen VLA</span><span class="case-fail">Failure</span></figcaption>
+          <figcaption>
+            <div class="case-result"><strong>Frozen VLA</strong><span class="case-outcome">Failure</span></div>
+            <p>Frozen VLA reaches the slot but presses the letter against its rim.</p>
+          </figcaption>
         </figure>
         <figure class="case-card">
           <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-rlinf-rlt-poster.webp" aria-label="RLInf-RLT rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-rlinf-rlt.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-rlinf-rlt.mp4">Download the RLInf-RLT video</a></video></div>
-          <figcaption class="video-caption"><span>RLInf-RLT</span><span class="case-fail">Failure</span></figcaption>
+          <figcaption>
+            <div class="case-result"><strong>RLInf-RLT</strong><span class="case-outcome">Failure</span></div>
+            <p>RLInf-RLT lifts the letter away right after the handoff and drifts out of the workspace.</p>
+          </figcaption>
         </figure>
-        <figure class="case-card">
+        <figure class="case-card case-success">
           <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-arise-poster.webp" aria-label="ARISE rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-arise.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-arise.mp4">Download the ARISE video</a></video></div>
-          <figcaption class="video-caption"><span>ARISE</span><span class="case-pass">Success</span></figcaption>
+          <figcaption>
+            <div class="case-result"><strong>ARISE</strong><span class="case-outcome">Success</span></div>
+            <p>ARISE completes the insertion.</p>
+          </figcaption>
         </figure>
       </div>
     </section>
