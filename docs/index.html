@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://embodied-dobot.github.io/DOBOT-ARISE/docs/">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=results-first-20261203">
+  <link rel="stylesheet" href="style.css?v=paper-opening-20261203">
   <script src="demo.js?v=results-first-20261203" defer></script>
   <script src="figure1.js?v=results-first-20261203" defer></script>
 </head>
@@ -27,40 +27,45 @@
   </header>
 
   <main id="main">
-    <section id="overview" class="hero wrap" aria-labelledby="paper-title">
-      <p class="eyebrow">Anchored Residual Improvement from Successful Experience</p>
+    <section id="overview" class="paper-opening wrap" aria-labelledby="paper-title">
       <h1 id="paper-title"><span>ARISE:</span> Understanding Failure Modes and Improving the Performance of RLT in Practice</h1>
+      <div class="paper-metadata">
+        <div class="byline">
+          <p class="authors">
+          <span>Junyu Lu<sup>1,*</sup></span><span>Jinwei Liu<sup>1,*</sup></span><span>Shichao Weng<sup>1,*</sup></span><span>Yuhua Zhou<sup>2</sup></span><span>Cheng Qian<sup>1</sup></span><span>Haojie Luo<sup>1</sup></span><span>Wantong Zhang<sup>1</sup></span><span>Zhiqiang Wang<sup>1</sup></span><span>Zixuan Feng<sup>1</sup></span><span>Rongfeng Wang<sup>1</sup></span><span>Chuan Xiao<sup>3</sup></span><span>Shuyuan Zheng<sup>3</sup></span><span>Jinwei Du<sup>4,†</sup></span><span>Tiancheng Feng<sup>1,†</sup></span><span>Guanwu Li<sup>1,‡</sup></span>
+          </p>
+        </div>
+        <details class="team-details">
+          <summary><span class="short-byline">Junyu Lu, Jinwei Liu, Shichao Weng et al. · </span><span class="team-label">Dobot Robotics · Zhejiang University · Osaka University · Independent Researcher</span><span class="short-byline">All authors</span></summary>
+          <div class="team-info">
+            <p class="affiliations"><span><sup>1</sup> Dobot Robotics</span><span><sup>2</sup> Zhejiang University</span><span><sup>3</sup> Osaka University</span><span><sup>4</sup> Independent Researcher</span></p>
+            <p class="roles">* Equal contribution <i>·</i> † Project leaders <i>·</i> ‡ Corresponding author</p>
+          </div>
+        </details>
+      </div>
       <div class="actions">
         <a class="button primary" href="https://github.com/embodied-dobot/DOBOT-ARISE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>Code on GitHub</a>
         <span class="button paper-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Zm0 0v6h5M8 13h8m-8 4h5"/></svg>Paper <span class="soon">Coming soon</span></span>
       </div>
-
     </section>
 
-    <section id="results" class="section results" aria-labelledby="results-title"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">Sample efficiency</p><h2 id="results-title">Learning from fewer episodes</h2></div><p>ARISE reaches <strong>78% test success after 560 online episodes.</strong> RLInf-RLT with Critic LayerNorm first reaches the same score after 1,200.</p></div>
+    <section id="results" class="paper-teaser wrap" aria-label="Letter Ensemble training and test results">
+      <p class="opening-copy">On Letter Ensemble, ARISE reaches <strong>78% test success in 560 online episodes</strong>. RLInf-RLT with Critic LayerNorm reaches the same score after <strong>1,200 episodes</strong>.</p>
       <div class="chart-card">
-        <div class="chart-header"><div><span class="figure-label">Letter Ensemble</span><span class="chart-context">Training and test performance</span></div><button type="button" class="text-button replay" id="curve-replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Replay</button></div>
         <figure class="paper-figure">
           <div id="curve-pair" data-figure="assets/letter-ensemble-figure1.svg" tabindex="0" role="img" aria-label="Paper Figure 1. Training success at 800 episodes is 88.75 percent for ARISE. ARISE and RLInf-RLT with LayerNorm first reach 78 percent on the test set after 560 and 1,200 episodes. Frozen VLA test success is 28 percent. Use the arrow keys to inspect the measured checkpoints."><img src="assets/letter-ensemble-figure1.svg" width="391" height="228" alt="Paper Figure 1, training and test success curves"></div>
           <figcaption>Training averaged over five rounds · Test on 100 fixed starts with exploration off</figcaption>
         </figure>
-        <div class="chart-inspect"><div class="slider-row"><label for="curve-point">Online episodes</label><input id="curve-point" type="range" min="0" max="20" value="7"><output id="curve-readout" for="curve-point"></output></div><p id="curve-note" role="status"></p></div>
-        <div class="auc-strip"><span>Test nAUC <small>Rounds 0–100</small></span><span><i class="legend-line ours"></i>ARISE <strong>70.78%</strong></span><span><i class="legend-line baseline"></i>RLInf-RLT + LN <strong>63.27%</strong></span></div>
-
+        <div class="figure-toolbar">
+          <button type="button" class="text-button replay" id="curve-replay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>Replay</button>
+          <label class="visually-hidden" for="curve-point">Online episodes</label>
+          <input id="curve-point" type="range" min="0" max="20" value="7">
+          <output id="curve-readout" for="curve-point"></output>
+        </div>
+        <p id="curve-note" role="status"></p>
         <noscript><a href="data/letter-ensemble-learning-curves.json">Read the training and test measurements</a></noscript>
       </div>
-    </div></section>
-
-    <section class="paper-credits wrap" aria-label="Authors and project overview">
-      <div class="credits" aria-label="Authors and affiliations">
-        <p class="authors">
-          <span>Junyu Lu<sup>1,*</sup></span><span>Jinwei Liu<sup>1,*</sup></span><span>Shichao Weng<sup>1,*</sup></span><span>Yuhua Zhou<sup>2</sup></span><span>Cheng Qian<sup>1</sup></span><span>Haojie Luo<sup>1</sup></span><span>Wantong Zhang<sup>1</sup></span><span>Zhiqiang Wang<sup>1</sup></span><span>Zixuan Feng<sup>1</sup></span><span>Rongfeng Wang<sup>1</sup></span><span>Chuan Xiao<sup>3</sup></span><span>Shuyuan Zheng<sup>3</sup></span><span>Jinwei Du<sup>4,†</sup></span><span>Tiancheng Feng<sup>1,†</sup></span><span>Guanwu Li<sup>1,‡</sup></span>
-        </p>
-        <p class="affiliations"><span><sup>1</sup> Dobot Robotics</span><span><sup>2</sup> Zhejiang University</span><span><sup>3</sup> Osaka University</span><span><sup>4</sup> Independent Researcher</span></p>
-        <p class="roles">* Equal contribution <i>·</i> † Project leaders <i>·</i> ‡ Corresponding author</p>
-      </div>
-      <p class="hero-summary">A frozen vision-language-action model supplies the reference action.<br class="desktop-break"> A lightweight policy learns <strong>where to correct it</strong> through online practice.</p>
+      <p class="teaser-auc"><strong>Test nAUC</strong> (Rounds 0–100)<span>ARISE <b>70.78%</b></span><span>RLInf-RLT + LN <b>63.27%</b></span></p>
     </section>
 
     <section id="demos" class="showcase wrap" aria-labelledby="demos-title">
