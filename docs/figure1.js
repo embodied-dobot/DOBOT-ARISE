@@ -79,21 +79,6 @@
     }
   }
 
-  function renderTable() {
-    const rows = document.createDocumentFragment();
-    for (const point of test) {
-      const row = document.createElement('tr');
-      const train = training.get(point.round);
-      for (const value of [point.episodes, train?.arise, train?.baseline, point.arise, point.baseline]) {
-        const cell = document.createElement('td');
-        cell.textContent = value === undefined ? '—' : format(value);
-        row.append(cell);
-      }
-      rows.append(row);
-    }
-    document.querySelector('#curve-table tbody').replaceChildren(rows);
-  }
-
   async function start() {
     const [figure, data] = await Promise.all([
       fetchAsset(frame.dataset.figure).then(response => response.text()),
@@ -112,7 +97,6 @@
     lastEpisode = test[test.length - 1].episodes;
     slider.max = test.length - 1;
     updateReadout(test.findIndex(point => point.episodes === data.firstAtThreshold.arise));
-    renderTable();
     frame.replaceChildren(svg);
     replay.hidden = false;
     replay.addEventListener('click', play);

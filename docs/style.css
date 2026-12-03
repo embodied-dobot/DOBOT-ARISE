@@ -640,38 +640,6 @@ nav a:hover,nav a[aria-current] {
 .baseline {
   border-top: 2px dashed #57677b;
 }
-.chart-values {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-}
-.chart-values summary {
-  cursor: pointer;
-  color: var(--muted);
-}
-.chart-values a {
-  display: inline-block;
-  margin-top: 10px;
-}
-.value-scroll {
-  max-height: 260px;
-  overflow: auto;
-  margin-top: 12px;
-}
-.value-scroll table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-.value-scroll td,.value-scroll th {
-  text-align: right;
-  border-bottom: 1px solid var(--line);
-  padding: 5px 9px;
-  white-space: nowrap;
-}
-
 /* Method diagram and supporting details */
 .method {
   padding-top: 30px;
@@ -1404,9 +1372,6 @@ footer {
   }
   .legend-line {
     width: 12px;
-  }
-  .chart-values {
-    font-size: 12px;
   }
   .method-art {
     overflow-x: auto;
