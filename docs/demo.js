@@ -12,8 +12,14 @@ if (video && gallery) {
   const buttons = [...gallery.querySelectorAll('button[data-src]')];
   const source = video.querySelector('source');
   const suite = document.getElementById('rollout-suite');
+  const title = document.getElementById('rollout-title');
   gallery.hidden = false;
   video.loop = !reducedMotion.matches;
+  video.addEventListener('loadedmetadata', () => {
+    if (video.videoWidth && video.videoHeight) {
+      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    }
+  });
 
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -22,7 +28,8 @@ if (video && gallery) {
       for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
       source.src = button.dataset.src;
       video.poster = button.dataset.poster;
-      video.setAttribute('aria-label', button.textContent + ' simulation rollout');
+      video.setAttribute('aria-label', button.dataset.title + ' simulation rollout');
+      if (title) title.textContent = button.dataset.title;
       suite.textContent = button.dataset.suite;
       video.load();
       playPreview();
