@@ -29,4 +29,4 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-"Hugging Face" = "https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05"
+"Hugging Face" = "https://huggingface.co/Julian2002/ARISE-LetterEnsemble-VLA-PI05"

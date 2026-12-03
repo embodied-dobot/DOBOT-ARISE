@@ -171,6 +171,6 @@ ARISE builds on [RL Token](https://arxiv.org/abs/2604.23073) and [RLinf](https:/
 [replay]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/rlinf/workers/actor/fsdp_rlt_ac_policy_worker.py
 [peg-stage1]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/sft/config/maniskill_rlt_stage1_sft_openpi_pi05.yaml
 [peg-stage2]: https://github.com/lu-jun-yu/RLinf/blob/905a48c3f9360d5041e76a5d2c85ef15584234a8/examples/embodiment/config/maniskill_rlt_stage2_td3_mlp.yaml
-[letter-model]: https://huggingface.co/Julian2002/ARISE-T5-VLA-PI05
+[letter-model]: https://huggingface.co/Julian2002/ARISE-LetterEnsemble-VLA-PI05
 [wall-model]: https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo
 [peg-demos]: https://huggingface.co/datasets/RLinf/rlt-maniskill-PegInsertionSide-v1-400-succ
