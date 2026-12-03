@@ -15,11 +15,6 @@ if (video && gallery) {
   const title = document.getElementById('rollout-title');
   gallery.hidden = false;
   video.loop = !reducedMotion.matches;
-  video.addEventListener('loadedmetadata', () => {
-    if (video.videoWidth && video.videoHeight) {
-      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-    }
-  });
 
   for (const button of buttons) {
     button.addEventListener('click', () => {

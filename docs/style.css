@@ -47,7 +47,7 @@ svg {
 button,summary,a,input {
   -webkit-tap-highlight-color: transparent;
 }
-button: focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible {
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible {
   outline: 3px solid #6c9bf4;
   outline-offset: 5px;
 }
@@ -339,13 +339,17 @@ nav a:hover,nav a[aria-current] {
   overflow: hidden;
 }
 .screen {
+  aspect-ratio: 16/9;
+  position: relative;
   background: #111720;
   overflow: hidden;
 }
 .screen video {
   display: block;
   width: 100%;
-  aspect-ratio: 2/1;
+  height: 100%;
+  position: absolute;
+  inset: 0;
   object-fit: contain;
   background: #111720;
 }
@@ -1487,4 +1491,45 @@ footer {
   *,*::before,*::after {
     transition: none!important;
   }
+}
+
+/* Results lead the page; author details follow the complete learning curves. */
+.masthead { height: 58px; }
+.hero { padding: 12px 0 10px; }
+.hero .eyebrow { margin-bottom: 5px; }
+.hero h1 { font-size: clamp(1.5rem, 2.35vw, 2rem); max-width: 1040px; line-height: 1.22; }
+.hero .actions { margin: 12px 0 0; }
+.results { padding: 12px 0 32px; }
+.results .wrap { max-width: 880px; }
+.results .section-heading { grid-template-columns: 1fr 1.05fr; gap: 28px; margin-bottom: 12px; align-items: center; }
+.results .section-heading h2 { font-size: 24px; margin-top: 3px; }
+.results .section-heading > p { font-size: 14px; line-height: 1.6; }
+.results .chart-card { max-width: 760px; padding: 12px 24px; }
+.results .chart-header { margin-bottom: 6px; }
+.results .paper-figure { max-width: 640px; }
+.results .paper-figure figcaption { margin-top: 6px; }
+.paper-credits { padding: 24px 0 34px; text-align: center; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+.paper-credits .credits { margin-top: 0; }
+.paper-credits .hero-summary { margin-top: 22px; font-size: 16px; }
+@media (max-width: 760px) {
+  .masthead { height: 56px; }
+  .hero { padding: 12px 0 10px; }
+  .hero .eyebrow { margin-bottom: 8px; font-size: 11px; }
+  .hero h1 { font-size: 26px; }
+  .hero .actions { margin-top: 16px; }
+  .results { padding: 10px 0 26px; }
+  .results .section-heading { display: block; margin-bottom: 12px; }
+  .results .section-heading h2 { font-size: 22px; }
+  .results .section-heading > p { margin-top: 7px; font-size: 13px; }
+  .results .chart-card { padding: 14px 12px; }
+  .results .chart-header { margin-bottom: 8px; }
+  .results .paper-figure figcaption { font-size: 11px; }
+  .paper-credits { padding: 20px 0 28px; margin-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 24px; }
+  .hero .eyebrow { font-size: 10px; }
+  .hero .button { font-size: 12px; padding: 9px 11px; }
+  .hero .actions { gap: 9px; }
+  .results .chart-context { font-size: 11px; }
 }
