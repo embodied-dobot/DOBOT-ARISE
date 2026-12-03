@@ -159,7 +159,9 @@ ARISE 建立在 [RL Token](https://arxiv.org/abs/2604.23073) 和 [RLinf](https:/
 <a id="contact"></a>
 ## 联系我们
 
-- **论文与研究交流** · 第一作者 Junyu Lu，[jun_yu_lu@163.com](mailto:jun_yu_lu@163.com) · 通讯作者 Guanwu Li，[lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
+- **论文与研究交流** · 
+  - 第一作者 Junyu Lu：[jun_yu_lu@163.com](mailto:jun_yu_lu@163.com)
+  - 通讯作者 Guanwu Li：[lixi@dobot-robots.com](mailto:lixi@dobot-robots.com)
 - **项目咨询** · Dobot 上海工程团队，[embodied@dobot-robots.com](mailto:embodied@dobot-robots.com)
 - **问题反馈与功能建议** · [GitHub Issues](https://github.com/embodied-dobot/DOBOT-ARISE/issues/new/choose)
 
