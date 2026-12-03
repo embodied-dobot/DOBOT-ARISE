@@ -1665,3 +1665,34 @@ footer {
   .paper-teaser { margin-top: 12px; }
   .teaser-auc span { padding-left: 5px; }
 }
+
+/* Case study: matched-start three-policy comparison */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.case-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #dae2ec;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px -14px #24365530;
+  overflow: hidden;
+}
+.case-screen {
+  aspect-ratio: 2/1;
+}
+.case-fail {
+  color: #c04040;
+  font-weight: 550;
+}
+.case-pass {
+  color: #2e8b57;
+  font-weight: 550;
+}
+@media (max-width: 900px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+}

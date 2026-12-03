@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://embodied-dobot.github.io/DOBOT-ARISE/docs/">
   <link rel="preload" as="font" href="assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=centered-result-20261203">
+  <link rel="stylesheet" href="style.css?v=case-study-20261203">
   <script src="demo.js?v=results-first-20261203" defer></script>
   <script src="figure1.js?v=results-first-20261203" defer></script>
 </head>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="wrap masthead">
       <a class="brand" href="#overview" aria-label="Dobot Robotics, ARISE home"><img src="assets/dobot-logo-horizontal.png" width="100" height="32" alt="DOBOT"><span>ARISE</span></a>
-      <nav aria-label="Page sections"><a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#citation">Citation</a></nav>
+      <nav aria-label="Page sections"><a href="#results">Results</a><a href="#demos">Demos</a><a href="#case-study">Case Study</a><a href="#method">Method</a><a href="#citation">Citation</a></nav>
       <a class="nav-code" href="https://github.com/embodied-dobot/DOBOT-ARISE" aria-label="ARISE source code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg><span>Code</span></a>
     </div>
   </header>
@@ -93,6 +93,24 @@
         <div><strong>560 <span>episodes</span></strong><p>to reach 78% test success on Letter Ensemble</p></div>
         <div><strong>74<span class="percent">%</span></strong><p>test success on Build Tower at Round 15</p></div>
         <div><strong>3 <span>benchmarks</span></strong><p>RoboFineMani · RoboDojo · ManiSkill</p></div>
+      </div>
+    </section>
+
+    <section id="case-study" class="section case-study wrap" aria-labelledby="case-title">
+      <div class="section-heading"><div><p class="eyebrow">Case study</p><h2 id="case-title">Same start, three outcomes</h2></div><p>One matched Letter Ensemble start (letter &lsquo;o&rsquo;). All three policies share the identical reset and the same frozen-VLA prefix up to the qualified handoff; only the policy controlling the critical phase differs. <strong>Frozen VLA</strong> reaches the slot but presses the letter against its rim. <strong>RLInf-RLT</strong> lifts the letter away right after the handoff and drifts out of the workspace. <strong>ARISE</strong> completes the insertion.</p></div>
+      <div class="case-grid">
+        <figure class="case-card">
+          <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-frozen-vla-poster.webp" aria-label="Frozen VLA rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-frozen-vla.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-frozen-vla.mp4">Download the Frozen VLA video</a></video></div>
+          <figcaption class="video-caption"><span>Frozen VLA</span><span class="case-fail">Failure</span></figcaption>
+        </figure>
+        <figure class="case-card">
+          <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-rlinf-rlt-poster.webp" aria-label="RLInf-RLT rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-rlinf-rlt.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-rlinf-rlt.mp4">Download the RLInf-RLT video</a></video></div>
+          <figcaption class="video-caption"><span>RLInf-RLT</span><span class="case-fail">Failure</span></figcaption>
+        </figure>
+        <figure class="case-card">
+          <div class="screen case-screen"><video controls playsinline muted preload="metadata" poster="assets/letter-ensemble-case-arise-poster.webp" aria-label="ARISE rollout on the matched Letter Ensemble start"><source src="assets/letter-ensemble-case-arise.mp4" type="video/mp4"><a href="assets/letter-ensemble-case-arise.mp4">Download the ARISE video</a></video></div>
+          <figcaption class="video-caption"><span>ARISE</span><span class="case-pass">Success</span></figcaption>
+        </figure>
       </div>
     </section>
 
