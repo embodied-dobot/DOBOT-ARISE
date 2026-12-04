@@ -11,7 +11,7 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</su
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center"><a href="#news">News</a> · <a href="#examples">Examples</a> · <a href="#results">Results</a> · <a href="#method">Method</a> · <a href="#start">Quick start</a> · <a href="#release">Resources</a> · <a href="#cite">Citation</a> · <a href="#contact">Contact</a></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-Coming_soon-687585?style=flat-square" alt="Paper coming soon">
+  <a href="https://arxiv.org/pdf/2612.05720"><img src="https://img.shields.io/badge/Paper-PDF-687585?style=flat-square" alt="Paper PDF"></a>
   <a href="https://embodied-dobot.github.io/DOBOT-ARISE/"><img src="https://img.shields.io/badge/Project_Page-ARISE-155a9a?style=flat-square" alt="ARISE project page"></a>
 </p>
 
@@ -130,7 +130,7 @@ For Peg, start with RLinf’s [Stage 1 token configuration][peg-stage1] and [Sta
 
 | Resource | Availability |
 |:--|:--|
-| Technical report (PDF / arXiv) | Coming soon |
+| Technical report (PDF / arXiv) | [PDF](https://arxiv.org/pdf/2612.05720) |
 | Project page | [ARISE](https://embodied-dobot.github.io/DOBOT-ARISE/) |
 | Reference VLA checkpoints | [Letter Ensemble π0.5][letter-model] · [RoboDojo WALL-OSS-1.0-lite][wall-model] |
 | ManiSkill Peg demonstrations | [400 successful episodes in LeRobot format][peg-demos] |
