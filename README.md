@@ -11,7 +11,7 @@ Jinwei Du<sup>†</sup> · Tiancheng Feng<sup>†</sup> · Guanwu Li<sup>‡</su
 <p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center"><a href="#news">News</a> · <a href="#examples">Examples</a> · <a href="#results">Results</a> · <a href="#method">Method</a> · <a href="#start">Quick start</a> · <a href="#release">Resources</a> · <a href="#cite">Citation</a> · <a href="#contact">Contact</a></p>
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.05720"><img src="https://img.shields.io/badge/Paper-PDF-687585?style=flat-square" alt="Paper PDF"></a>
+  <a href="https://arxiv.org/pdf/2612.05720"><img src="https://img.shields.io/badge/arXiv-2612.05720-b31b1b" alt="Paper: arXiv 2612.05720"></a>
   <a href="https://embodied-dobot.github.io/DOBOT-ARISE/"><img src="https://img.shields.io/badge/Project_Page-ARISE-155a9a?style=flat-square" alt="ARISE project page"></a>
 </p>
 
